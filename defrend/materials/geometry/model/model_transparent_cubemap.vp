@@ -1,0 +1,32 @@
+#version 420 core
+#extension GL_ARB_shading_language_include : require
+
+#include "/defrend/include/lighting_functions.glsl"
+
+in vec4 position;
+in vec2 texcoord0;
+#ifndef EDITOR
+in mat4 mtx_world;
+#endif
+
+uniform model_vp {
+    #ifdef EDITOR
+    mat4 mtx_world;
+    #endif
+    mat4 mtx_viewproj;
+    mat4 mtx_view;
+};
+
+out vec3 var_frag_pos;
+out vec2 var_texcoord0;
+flat out vec2 var_offset;
+
+void main() {
+    vec4 p = mtx_world * position;
+    vec4 origin = mtx_world * vec4(0, 0, 0, 1);
+    var_offset = hash23(origin.xyz);
+
+    var_frag_pos = (mtx_view * p).xyz;
+    var_texcoord0 = texcoord0;
+    gl_Position = mtx_viewproj * p;
+}

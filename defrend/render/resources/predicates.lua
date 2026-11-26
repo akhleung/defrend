@@ -3,6 +3,7 @@ local M = {}
 function M.init()
 	M.model					= render.predicate({"model"})
 	M.shadowless_model		= render.predicate({"shadowless_model"})
+	M.model_transparent		= render.predicate({"model_transparent"})
 	M.billboard				= render.predicate({"billboard"})
 	M.shadowless_billboard	= render.predicate({"shadowless_billboard"})
 	M.sprite				= render.predicate({"sprite"})

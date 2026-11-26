@@ -159,3 +159,11 @@ render_resources {
   name: "sprite_cubemap_material"
   path: "/defrend/materials/geometry/billboard/sprite_cubemap.material"
 }
+render_resources {
+  name: "model_transparent_shadow_map_material"
+  path: "/defrend/materials/geometry/model/model_transparent_shadow_map.material"
+}
+render_resources {
+  name: "model_transparent_cubemap_material"
+  path: "/defrend/materials/geometry/model/model_transparent_cubemap.material"
+}
