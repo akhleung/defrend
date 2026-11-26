@@ -96,7 +96,7 @@ embedded_instances {
   "name: \\\"{{NAME}}\\\"\\n"
   "materials {\\n"
   "  name: \\\"default\\\"\\n"
-  "  material: \\\"/defrend/materials/screen/lighting/apply_lighting.material\\\"\\n"
+  "  material: \\\"/defrend/materials/screen/copy/copy.material\\\"\\n"
   "}\\n"
   "create_go_bones: false\\n"
   "\"\n"

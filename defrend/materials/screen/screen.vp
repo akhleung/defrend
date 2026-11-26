@@ -9,4 +9,9 @@ out vec2 var_texcoord0;
 void main() {
 	gl_Position		= position;
 	var_texcoord0	= texcoord0;
+
+	#ifdef EDITOR
+	// prevent screen quad from obscuring editor view
+	gl_Position = vec4(0);
+	#endif
 }
