@@ -6,7 +6,7 @@
 in vec3 var_frag_pos;
 in vec2 var_texcoord0;
 in mat3 var_tbn;
-flat in float hash_factor;
+in flat float var_hash_factor;
 in flat float var_depth;
 
 uniform sampler2D albedo_map;
@@ -34,7 +34,7 @@ vec3 perturb_normal() {
 
 void main() {
 	// float threshold	= ign(gl_FragCoord.xy + hash23(trunc(var_frag_pos * hash_factor)));
-	float threshold = ign(gl_FragCoord.xy + hash22(vec2(var_depth) * hash_factor));
+	float threshold = ign(gl_FragCoord.xy + hash22(vec2(var_depth) * var_hash_factor));
 	vec4 albedo		= texture(albedo_map, var_texcoord0) * tint;
 	if (albedo.a < threshold) discard;
 	vec4 spec_glow	= texture(spec_glow_map, var_texcoord0);
