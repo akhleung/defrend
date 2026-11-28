@@ -1,3 +1,5 @@
+go.property("delay", 0)
+
 function init(self)
-	go.animate("#model", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1, 1, 1, 0), go.EASING_LINEAR, 12, 0)
+	go.animate("#model", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1, 1, 1, 0), go.EASING_LINEAR, 12, self.delay)
 end

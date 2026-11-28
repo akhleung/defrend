@@ -191,13 +191,12 @@ function update(self)
 	render.disable_texture("depth_buffer")
 	render.disable_material()
 	-- render decals into g-buffer --
-	-- The usual back-face culling will prevent decals from rendering when the camera is inside a projector box. But
-	-- front-face culling requires depth testing to be disabled, since the back faces of the projector box will be
-	-- occluded by the receiving surface. For now, we'll use back-face culling; projector boxes should be made as
-	-- small and thin as possible, and hug the receiving surface as closely as possible. At some point it may be
-	-- necessary to use collision triggers to detect when the camera is inside a projector, and mark it so that it can
-	-- be rendered separately.
-	render_targets.ping_pong()
+	-- The usual back-face culling will prevent a decal from rendering when the camera is inside its projector box.
+	-- But front-face culling requires depth testing to be disabled or reversed, since the back faces of the projector
+	-- box will be occluded by the receiving surface. For now, we'll use back-face culling; projector boxes should be
+	-- made as small and thin as possible, and hug the receiving surface as closely as possible. At some point it may
+	-- be necessary to use collision triggers to detect when the camera is inside a projector, and mark it so that it
+	-- can be rendered separately.
 	render.set_depth_mask(false)
 	render.set_render_target(g_buffer)
 	render.set_camera(cam, cull)
@@ -219,7 +218,7 @@ function update(self)
 
 	render.draw_debug3d()
 
-	-- render light volumes into the light reflectance buffer --
+	-- render light volumes into the light accumulation buffer --
 	-- Since we copied g-buffer depth into the spare target's depth buffer for decal rendering, the latter can be used
 	-- for the early depth test when rendering light volumes into the spare target. In order to allow the camera to
 	-- move inside light volumes without culling them, we'll use front-face culling and reverse the depth test. While
