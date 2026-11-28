@@ -141,15 +141,7 @@ function update(self)
 	render.set_cull_face(graphics.FACE_TYPE_BACK)
 	render.disable_state(graphics.STATE_BLEND)
 
-	if settings.directional_light.enabled then
-		render_directional_shadows()
-	end
-	if settings.point_light.enabled then
-		render_point_light_shadows()
-	end
-	if settings.spot_light.enabled then
-		render_spot_light_shadows()
-	end
+	-- SHADOW-MAPPING DELETED FOR TROUBLESHOOTING --
 	render.disable_material()
 
 	render.set_render_target(g_buffer)
@@ -159,25 +151,24 @@ function update(self)
 	-- setup camera view and projection --
 	render.set_camera(cam, cull)
 
-	-- render opaque geometries into g-buffer --
+	-- render geometries into g-buffer --
 	if settings.geometry.models_enabled then
 		render.draw(predicates.model, geometry_options)
-		render.draw(predicates.shadowless_model, geometry_options)
-	end
-	if settings.geometry.billboards_enabled then
-		render.draw(predicates.billboard, geometry_options)
-		render.draw(predicates.shadowless_billboard, geometry_options)
-	end
-	if settings.geometry.sprites_enabled then
-		render.draw(predicates.sprite, geometry_options)
-		render.draw(predicates.shadowless_sprite, geometry_options)
-	end
-	-- render transparent geometries into g-buffer --
-	if settings.geometry.models_enabled then
-		render.draw(predicates.model_transparent, geometry_options)
 	end
 
-	-- copy normals and depth buffer to avoid feedback loop when rendering decals into g-buffer --
+	-- TROUBLE BEGINS HERE!!!!!!!! --
+	-- (1) Removing the following pass (depth+normal copy) and keeping the subsequent model pass fixes the artifacts.
+	-- (1a) Removing all of the depth+normal pass except for the line that sets the render target (172) will still
+	--      cause artifacts, even though no drawing to the spare target is happening.
+	-- (2) Keeping the depth+normal copy and removing the subsequent model pass also fixes the artifacts.
+	-- (3) Originally, there were decal and skybox passes instead of the second model pass, but I've removed those
+	--     to show that the issue isn't specific to those shaders.
+	-- (4) After the second model pass, the lighting pass uses the depth+normal copy, and it appears to work
+	--     correctly. It worked correctly even when more complex lighting passes were enabled.
+	-- (5) Permanently removing the depth+normal copy isn't really a viable long-term workaround because it's needed
+	--     for decal rendering and early depth-testing for light volumes.
+
+	-- copy normals and depth buffer for rendering decals and light volumes --
 	render.set_render_target(render_targets.get_spare())
 	render.clear(clear_options.color_and_depth)
 	render.set_camera()
@@ -189,57 +180,33 @@ function update(self)
 	render.draw(predicates.screen)
 	render.disable_texture("normal_map")
 	render.disable_texture("depth_buffer")
+	-- DECAL RENDERING DELETED FOR TROUBLESHOOTING --
+
+	-- normally the skybox would be rendered here, but we're putting another pass for models in order to simplify
+	-- the repro and show that it's not specifically the skybox or decal shaders that are causing problems.
 	render.disable_material()
-	-- render decals into g-buffer --
-	-- The usual back-face culling will prevent a decal from rendering when the camera is inside its projector box.
-	-- But front-face culling requires depth testing to be disabled or reversed, since the back faces of the projector
-	-- box will be occluded by the receiving surface. For now, we'll use back-face culling; projector boxes should be
-	-- made as small and thin as possible, and hug the receiving surface as closely as possible. At some point it may
-	-- be necessary to use collision triggers to detect when the camera is inside a projector, and mark it so that it
-	-- can be rendered separately.
-	render.set_depth_mask(false)
 	render.set_render_target(g_buffer)
 	render.set_camera(cam, cull)
-	if settings.geometry.decals_enabled then
-		render.enable_texture("g_normal_map", render_targets.get_spare(), render_targets.SPARE_COLOR)
-		render.enable_texture("depth_buffer", render_targets.get_spare(), render_targets.SPARE_DEPTH)
-		render.draw(predicates.decal, geometry_options)
-		render.disable_texture("g_normal_map")
-		render.disable_texture("depth_buffer")
-	end
-
-	-- render the skybox --
-	render.set_depth_func(graphics.COMPARE_FUNC_LEQUAL)
-	render.set_cull_face(graphics.FACE_TYPE_FRONT)
-	render.set_camera(cam) -- disable frustum culling for the skybox by omitting 2nd arg
-	if settings.geometry.skybox_enabled then
-		render.draw(predicates.skybox)
+	if settings.geometry.models_enabled then
+		render.draw(predicates.shadowless_model, geometry_options)
 	end
 
 	render.draw_debug3d()
 
-	-- render light volumes into the light accumulation buffer --
+	-- render light volumes into the spare target --
 	-- Since we copied g-buffer depth into the spare target's depth buffer for decal rendering, the latter can be used
 	-- for the early depth test when rendering light volumes into the spare target. In order to allow the camera to
 	-- move inside light volumes without culling them, we'll use front-face culling and reverse the depth test. While
 	-- this has the disadvantage of rendering and discarding fully occluded lights, it also has the compensating
 	-- advantage of only rendering the parts of visible lights that intersect receiving geometry.
-	render.set_camera(cam, cull)
 	render.set_render_target(render_targets.get_spare())
 	render.clear(clear_options.color_only) -- clear the color attachment and preserve the depth buffer
-	render.set_depth_func(graphics.COMPARE_FUNC_GEQUAL)
 	render.enable_state(graphics.STATE_BLEND)
 	render.set_blend_func(graphics.BLEND_FACTOR_ONE, graphics.BLEND_FACTOR_ONE)
 	render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
-	if settings.point_light.enabled then
-		render.draw(predicates.point_light, geometry_options)
-	end
-	if settings.spot_light.enabled then
-		render.draw(predicates.spot_light, geometry_options)
-	end
+	-- LIGHT VOLUME RENDERING DELETED FOR TROUBLESHOOTING --
 	render.disable_state(graphics.STATE_DEPTH_TEST)
-	render.set_cull_face(graphics.FACE_TYPE_BACK)
 	render.set_camera()
 	render.set_view(screen_camera.view)
 	render.set_projection(screen_camera.proj)
@@ -261,42 +228,7 @@ function update(self)
 
 	render.set_render_target(render_targets.get_post_target())
 	render.clear(clear_options.ssao)
-	if settings.ssao.enabled then
-		render.enable_material("ssao_material")
-		render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
-		render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
-		render.draw(predicates.screen, ssao_options)
-		render.disable_texture("depth_buffer")
-		render.disable_texture("normal_sampler")
-		if settings.ssao.blur then
-			render_targets.ping_pong()
-			ssao_blur_h_options.constants.params = ssao_blur_options.constants.params ---@diagnostic disable-line: inject-field
-			ssao_blur_h_options.constants.frustum_terms = ssao_blur_options.constants.frustum_terms ---@diagnostic disable-line: inject-field
-			render.set_render_target(render_targets.get_post_target())
-			local compare_normals = settings.ssao.blur_compares_normals
-			if compare_normals then
-				render.enable_material("ssao_blur_material")
-				render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
-			else
-				render.enable_material("ssao_blur_depth_only_material")
-			end
-			render.enable_texture("color_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
-			render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
-			render.draw(predicates.screen, ssao_blur_h_options)
-			render.disable_texture("color_sampler")
-			render_targets.ping_pong()
-			ssao_blur_v_options.constants.params = ssao_blur_options.constants.params ---@diagnostic disable-line: inject-field
-			ssao_blur_v_options.constants.frustum_terms = ssao_blur_options.constants.frustum_terms ---@diagnostic disable-line: inject-field
-			render.set_render_target(render_targets.get_post_target())
-			render.enable_texture("color_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
-			render.draw(predicates.screen, ssao_blur_v_options)
-			if compare_normals then
-				render.disable_texture("normal_sampler")
-			end
-			render.disable_texture("color_sampler")
-			render.disable_texture("depth_buffer")
-		end
-	end
+	-- SSAO DELETED FOR TROUBLESHOOTING --
 
 	-- resolve all the lighting and shadows with the g-buffer to produce a fully-lit non-post-processed render
 	render_targets.ping_pong()
@@ -323,24 +255,14 @@ function update(self)
 		return
 	end
 
-	-- render all the post-processors
-	post_processors.update()
+	-- POST-PROCESSING DELETED FOR TROUBLESHOOTING --
 	render_targets.ping_pong()
-	-- perform gamma-correction, tone-mapping, and other color adjustments
-	if settings.output.enabled then
-		output.update()
-		render_targets.ping_pong()
-	end
-	-- anti-alias and blit to screen
-	if settings.fxaa.enabled then
-		fxaa.update()
-	else
-		render.set_render_target(render.RENDER_TARGET_DEFAULT)
-		render.enable_material("copy_material")
-		render.enable_texture("input_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
-		render.draw(predicates.screen)
-		render.disable_texture("input_sampler")
-	end
+	-- COLOR ADJUSTMENTS AND FXAA DELETED FOR TROUBLESHOOTING --
+	render.set_render_target(render.RENDER_TARGET_DEFAULT)
+	render.enable_material("copy_material")
+	render.enable_texture("input_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
+	render.draw(predicates.screen)
+	render.disable_texture("input_sampler")
 
 	render_gui()
 end
