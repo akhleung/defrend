@@ -13,7 +13,7 @@ out vec2 var_texcoord0;
 out vec3 directional_from;
 
 void main() {
-	gl_Position			= position;
+	gl_Position			= vec4(position.xy, 0.0, position.w);
 	var_texcoord0		= texcoord0;
 	directional_from	= normalize(mat3(mtx_view) * -directional_to.xyz);
 }
