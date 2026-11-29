@@ -1562,6 +1562,7 @@ embedded_instances {
   children: "ice_ball"
   children: "ice_ball1"
   children: "ice_ball2"
+  children: "ice_ball5"
   children: "light_pivot"
   children: "light_pivot1"
   children: "light_pivot2"
@@ -3870,6 +3871,10 @@ embedded_instances {
   children: "point_light_with_shadows_pivot"
   children: "point_light_with_shadows_pivot1"
   children: "point_light_with_shadows_pivot2"
+  children: "tile_block_transparent"
+  children: "tile_block_transparent1"
+  children: "tile_block_transparent2"
+  children: "tile_block_transparent3"
   data: ""
   position {
     x: -50.0
@@ -5240,5 +5245,209 @@ embedded_instances {
     x: 3.0
     y: 3.0
     z: 3.0
+  }
+}
+embedded_instances {
+  id: "ice_ball5"
+  data: "components {\n"
+  "  id: \"fade_in_out\"\n"
+  "  component: \"/example/main/fade_in_out.script\"\n"
+  "  properties {\n"
+  "    id: \"delay\"\n"
+  "    value: \"7.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"slide\"\n"
+  "  component: \"/example/main/slide.script\"\n"
+  "  properties {\n"
+  "    id: \"period\"\n"
+  "    value: \"6.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "  properties {\n"
+  "    id: \"distance\"\n"
+  "    value: \"8.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"rotate\"\n"
+  "  component: \"/example/main/rotate.script\"\n"
+  "  properties {\n"
+  "    id: \"period\"\n"
+  "    value: \"12.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"model\"\n"
+  "  type: \"model\"\n"
+  "  data: \"mesh: \\\"/defrend/assets/gltf/icosphere.gltf\\\"\\n"
+  "name: \\\"{{NAME}}\\\"\\n"
+  "materials {\\n"
+  "  name: \\\"default\\\"\\n"
+  "  material: \\\"/defrend/materials/geometry/model/model_transparent.material\\\"\\n"
+  "  textures {\\n"
+  "    sampler: \\\"albedo_map\\\"\\n"
+  "    texture: \\\"/example/assets/images/broken-ice-base.png\\\"\\n"
+  "  }\\n"
+  "  textures {\\n"
+  "    sampler: \\\"normal_map\\\"\\n"
+  "    texture: \\\"/example/assets/images/broken-ice-normal.png\\\"\\n"
+  "  }\\n"
+  "  textures {\\n"
+  "    sampler: \\\"spec_glow_map\\\"\\n"
+  "    texture: \\\"/example/assets/images/broken-ice-spec-glow.png\\\"\\n"
+  "  }\\n"
+  "}\\n"
+  "create_go_bones: false\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: -14.0
+    y: 3.0
+    z: 10.0
+  }
+  scale3 {
+    x: 5.4
+    y: 5.4
+    z: 5.4
+  }
+}
+embedded_instances {
+  id: "tile_block_transparent"
+  data: "components {\n"
+  "  id: \"model\"\n"
+  "  component: \"/example/assets/cube_tile_transparent.model\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"tint\"\n"
+  "  component: \"/example/main/tint.script\"\n"
+  "  properties {\n"
+  "    id: \"tint\"\n"
+  "    value: \"1.0, 1.0, 1.0, 0.6\"\n"
+  "    type: PROPERTY_TYPE_VECTOR4\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"rotate\"\n"
+  "  component: \"/example/main/rotate.script\"\n"
+  "  properties {\n"
+  "    id: \"reverse\"\n"
+  "    value: \"true\"\n"
+  "    type: PROPERTY_TYPE_BOOLEAN\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 43.0
+    y: 13.0
+    z: -1.0
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
+  }
+}
+embedded_instances {
+  id: "tile_block_transparent1"
+  data: "components {\n"
+  "  id: \"model\"\n"
+  "  component: \"/example/assets/cube_tile_transparent.model\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"tint\"\n"
+  "  component: \"/example/main/tint.script\"\n"
+  "  properties {\n"
+  "    id: \"tint\"\n"
+  "    value: \"1.0, 1.0, 1.0, 0.65\"\n"
+  "    type: PROPERTY_TYPE_VECTOR4\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"rotate\"\n"
+  "  component: \"/example/main/rotate.script\"\n"
+  "}\n"
+  ""
+  position {
+    x: 40.0
+    y: 13.0
+    z: -14.0
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
+  }
+}
+embedded_instances {
+  id: "tile_block_transparent2"
+  data: "components {\n"
+  "  id: \"model\"\n"
+  "  component: \"/example/assets/cube_tile_transparent.model\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"tint\"\n"
+  "  component: \"/example/main/tint.script\"\n"
+  "  properties {\n"
+  "    id: \"tint\"\n"
+  "    value: \"1.0, 1.0, 1.0, 0.55\"\n"
+  "    type: PROPERTY_TYPE_VECTOR4\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"rotate\"\n"
+  "  component: \"/example/main/rotate.script\"\n"
+  "  properties {\n"
+  "    id: \"reverse\"\n"
+  "    value: \"true\"\n"
+  "    type: PROPERTY_TYPE_BOOLEAN\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 43.0
+    y: 15.0
+    z: -26.0
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
+  }
+}
+embedded_instances {
+  id: "tile_block_transparent3"
+  data: "components {\n"
+  "  id: \"model\"\n"
+  "  component: \"/example/assets/cube_tile_transparent.model\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"tint\"\n"
+  "  component: \"/example/main/tint.script\"\n"
+  "  properties {\n"
+  "    id: \"tint\"\n"
+  "    value: \"1.0, 1.0, 1.0, 0.65\"\n"
+  "    type: PROPERTY_TYPE_VECTOR4\n"
+  "  }\n"
+  "}\n"
+  "components {\n"
+  "  id: \"rotate\"\n"
+  "  component: \"/example/main/rotate.script\"\n"
+  "}\n"
+  ""
+  position {
+    x: 41.0
+    y: 12.0
+    z: 12.0
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
   }
 }

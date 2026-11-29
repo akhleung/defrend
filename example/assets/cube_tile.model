@@ -2,7 +2,7 @@ mesh: "/defrend/assets/gltf/cube.gltf"
 name: "new-cube"
 materials {
   name: "default"
-  material: "/defrend/materials/geometry/model/model.material"
+  material: "/defrend/materials/geometry/model/model_transparent.material"
   textures {
     sampler: "albedo_map"
     texture: "/example/assets/images/tile-base.png"
