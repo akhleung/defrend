@@ -2,9 +2,9 @@
 
 in vec4 position;
 in vec3 normal;
-in float hash_factor;
 in vec4 tangent;
 in vec2 texcoord0;
+in float hash_factor;
 #ifndef EDITOR
 in mat4 mtx_world;
 #endif

@@ -41,4 +41,8 @@ void main() {
 	normal_out		= vec4(perturb_normal() * 0.5 + 0.5, spec_glow.r);
 	orm_out			= vec4(0);
 	emissive_out	= vec4(albedo.rgb * spec_glow.g, 1.0);
+
+	#ifdef EDITOR
+	if (albedo.a == 0) discard; // make sure alpha masking works in the editor
+	#endif
 }

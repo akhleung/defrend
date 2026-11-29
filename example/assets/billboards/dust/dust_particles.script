@@ -1,5 +1,5 @@
 go.property("mtl_shadow", resource.material("/defrend/materials/geometry/billboard/sprite.material"))
-go.property("mtl_shadowless", resource.material("/defrend/materials/geometry/billboard/shadowless_sprite.material"))
+go.property("mtl_shadowless", resource.material("/defrend/materials/geometry/billboard/sprite_shadowless.material"))
 
 function init(self)
 	self.shadow = true

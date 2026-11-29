@@ -5064,7 +5064,7 @@ embedded_instances {
   "name: \\\"{{NAME}}\\\"\\n"
   "materials {\\n"
   "  name: \\\"default\\\"\\n"
-  "  material: \\\"/defrend/materials/geometry/billboard/shadowless_billboard.material\\\"\\n"
+  "  material: \\\"/defrend/materials/geometry/billboard/billboard_shadowless.material\\\"\\n"
   "  textures {\\n"
   "    sampler: \\\"albedo_map\\\"\\n"
   "    texture: \\\"/example/assets/billboards/flowerbed/flower.png\\\"\\n"
