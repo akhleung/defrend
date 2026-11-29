@@ -1,7 +1,6 @@
 #version 420 core
 
 in vec2 var_texcoord0;
-flat in vec2 var_offset;
 
 uniform sampler2D albedo_map;
 
@@ -16,7 +15,7 @@ highp float ign(highp vec2 pos) {
 }
 
 void main() {
-	float threshold	= ign(gl_FragCoord.xy + var_offset);
+	float threshold = ign(gl_FragCoord.xy);
 	float alpha = texture(albedo_map, var_texcoord0).a * tint.a;
 	if (alpha < threshold) discard;
 }

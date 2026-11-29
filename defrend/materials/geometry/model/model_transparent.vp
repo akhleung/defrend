@@ -1,7 +1,4 @@
 #version 420 core
-#extension GL_ARB_shading_language_include : require
-
-#include "/defrend/include/lighting_functions.glsl"
 
 in vec4 position;
 in vec3 normal;
@@ -10,7 +7,6 @@ in vec4 tangent;
 in vec2 texcoord0;
 #ifndef EDITOR
 in mat4 mtx_world;
-// in mat4 mtx_normal;
 #endif
 
 uniform model_vp {
