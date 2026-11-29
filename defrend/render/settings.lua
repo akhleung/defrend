@@ -1,4 +1,5 @@
 local M = {
+	adapter_info = graphics.get_adapter_info(),
 	resolution_x = 0,
 	resolution_y = 0,
 	scene_camera_url = nil,
