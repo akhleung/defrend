@@ -1,0 +1,5 @@
+go.property("tint", vmath.vector4(1))
+
+function init(self)
+	go.set("#model", "tint", self.tint)
+end

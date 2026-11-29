@@ -1,5 +1,5 @@
-name: "shadowless_billboard"
-tags: "shadowless_billboard"
+name: "billboard_shadowless"
+tags: "billboard_shadowless"
 vertex_program: "/defrend/materials/geometry/billboard/billboard.vp"
 fragment_program: "/defrend/materials/geometry/billboard/billboard.fp"
 vertex_space: VERTEX_SPACE_LOCAL

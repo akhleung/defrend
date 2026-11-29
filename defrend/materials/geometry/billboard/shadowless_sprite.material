@@ -1,5 +1,5 @@
-name: "sprite"
-tags: "shadowless_sprite"
+name: "sprite_shadowless"
+tags: "sprite_shadowless"
 vertex_program: "/defrend/materials/geometry/billboard/billboard.vp"
 fragment_program: "/defrend/materials/geometry/billboard/billboard.fp"
 vertex_constants {

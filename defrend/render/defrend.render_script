@@ -168,11 +168,11 @@ function update(self)
 	end
 	if settings.geometry.billboards_enabled then
 		render.draw(predicates.billboard, geometry_options)
-		render.draw(predicates.shadowless_billboard, geometry_options)
+		render.draw(predicates.billboard_shadowless, geometry_options)
 	end
 	if settings.geometry.sprites_enabled then
 		render.draw(predicates.sprite, geometry_options)
-		render.draw(predicates.shadowless_sprite, geometry_options)
+		render.draw(predicates.sprite_shadowless, geometry_options)
 	end
 
 	-- copy normals and depth buffer to avoid feedback loop when rendering decals into g-buffer --
