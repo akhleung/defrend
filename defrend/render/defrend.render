@@ -17,7 +17,7 @@ render_resources {
 }
 render_resources {
   name: "model_shadow_map_material"
-  path: "/defrend/materials/geometry/model/model_shadow_map.material"
+  path: "/defrend/materials/geometry/model/shadow/model_shadow_map.material"
 }
 render_resources {
   name: "point_light_material"
@@ -129,7 +129,7 @@ render_resources {
 }
 render_resources {
   name: "model_cubemap_material"
-  path: "/defrend/materials/geometry/model/model_cubemap.material"
+  path: "/defrend/materials/geometry/model/shadow/model_cubemap.material"
 }
 render_resources {
   name: "billboard_cubemap_material"
@@ -161,9 +161,9 @@ render_resources {
 }
 render_resources {
   name: "model_transparent_shadow_map_material"
-  path: "/defrend/materials/geometry/model/model_transparent_shadow_map.material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_shadow_map.material"
 }
 render_resources {
   name: "model_transparent_cubemap_material"
-  path: "/defrend/materials/geometry/model/model_transparent_cubemap.material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_cubemap.material"
 }

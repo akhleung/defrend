@@ -1,7 +1,7 @@
 name: "shadow"
 tags: "model"
-vertex_program: "/defrend/materials/geometry/model/model_shadow_map.vp"
-fragment_program: "/defrend/materials/geometry/model/model_shadow_map.fp"
+vertex_program: "/defrend/materials/geometry/model/shadow/model_shadow_map.vp"
+fragment_program: "/defrend/materials/geometry/model/shadow/model_shadow_map.fp"
 vertex_space: VERTEX_SPACE_LOCAL
 vertex_constants {
   name: "mtx_viewproj"
