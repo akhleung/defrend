@@ -1,4 +1,4 @@
-name: "model"
+name: "model_transparent"
 tags: "model_transparent"
 vertex_program: "/defrend/materials/geometry/model/model_transparent.vp"
 fragment_program: "/defrend/materials/geometry/model/model_transparent.fp"

@@ -140,8 +140,8 @@ render_resources {
   path: "/defrend/materials/screen/lighting/directional_light_with_shadows.material"
 }
 render_resources {
-  name: "shadowless_model_material"
-  path: "/defrend/materials/geometry/model/shadowless_model.material"
+  name: "model_shadowless_material"
+  path: "/defrend/materials/geometry/model/model_shadowless.material"
 }
 render_resources {
   name: "cubemap_r_material"
@@ -166,4 +166,8 @@ render_resources {
 render_resources {
   name: "model_transparent_cubemap_material"
   path: "/defrend/materials/geometry/model/shadow/model_transparent_cubemap.material"
+}
+render_resources {
+  name: "model_transparent_shadowless_material"
+  path: "/defrend/materials/geometry/model/model_transparent_shadowless.material"
 }
