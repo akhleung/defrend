@@ -6,5 +6,6 @@ local function delayed_graze()
 end
 
 function init(self)
+	go.animate("#sprite", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1, 1, 1, 0), go.EASING_LINEAR, 12)
 	delayed_graze()
 end

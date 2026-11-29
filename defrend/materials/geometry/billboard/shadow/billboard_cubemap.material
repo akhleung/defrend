@@ -22,9 +22,13 @@ vertex_constants {
   }
 }
 fragment_constants {
-  name: "spec_glow_dith"
-  type: CONSTANT_TYPE_USER
+  name: "tint"
+  type: CONSTANT_TYPE_USER_COLOR
   value {
+    x: 1.0
+    y: 1.0
+    z: 1.0
+    w: 1.0
   }
 }
 samplers {
