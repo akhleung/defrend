@@ -21,7 +21,7 @@ local directional_light_options
 local point_light_options
 local spot_light_options
 local ssao_options
-local resolve_lighting_options
+local apply_lighting_options
 
 local g_buffer
 
@@ -53,7 +53,7 @@ function init(self)
 	spot_light_options			= draw_options.spot_light_options
 	ssao_options				= draw_options.ssao_options
 	ssao_blur_options			= draw_options.ssao_blur_options
-	resolve_lighting_options	= draw_options.resolve_lighting_options
+	apply_lighting_options		= draw_options.apply_lighting_options
 
 	g_buffer = render_targets.get_g_buffer()
 
@@ -308,7 +308,7 @@ function update(self)
 	render.enable_texture("emissive_sampler", g_buffer, render_targets.G_BUFFER_EMISSIVE)
 	render.enable_texture("ssao_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
 	render.enable_texture("light_sampler", render_targets.get_spare(), render_targets.POST_COLOR)
-	render.draw(predicates.screen, resolve_lighting_options)
+	render.draw(predicates.screen, apply_lighting_options)
 	render.disable_texture("depth_buffer")
 	render.disable_texture("albedo_sampler")
 	render.disable_texture("normal_sampler")
@@ -361,6 +361,7 @@ local function update_camera_uniforms()
 	frustum_terms.y		= frustum_corner.z + frustum_corner.w
 	frustum_terms.z		= frustum_corner.z - frustum_corner.w
 
+	shadow_options.constants.frustum_corner				= frustum_corner
 	geometry_options.constants.frustum_corner			= frustum_corner
 	geometry_options.constants.frustum_terms			= frustum_terms
 	point_light_options.constants.frustum_corner		= frustum_corner
@@ -370,8 +371,8 @@ local function update_camera_uniforms()
 	ssao_options.constants.frustum_corner				= frustum_corner
 	ssao_options.constants.frustum_terms				= frustum_terms
 	ssao_blur_options.constants.frustum_terms			= frustum_terms
-	resolve_lighting_options.constants.frustum_corner	= frustum_corner
-	resolve_lighting_options.constants.frustum_terms	= frustum_terms
+	apply_lighting_options.constants.frustum_corner		= frustum_corner
+	apply_lighting_options.constants.frustum_terms		= frustum_terms
 	outline_options.constants.frustum_corner			= frustum_corner
 	outline_options.constants.frustum_terms				= frustum_terms
 	dof_coc_options.constants.frustum_terms				= frustum_terms

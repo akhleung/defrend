@@ -9,7 +9,7 @@ local M = {
 	copy_options				= {},
 	ssao_options				= {},
 	ssao_blur_options			= {},
-	resolve_lighting_options	= {},
+	apply_lighting_options		= {},
 	outline_options				= {},
 	glow_options				= {},
 	bloom_options				= {},
@@ -45,7 +45,7 @@ function M.init()
 	M.ssao_options.constants				= uniforms.ssao.uniforms
 	M.ssao_blur_options.constants			= uniforms.ssao_blur.uniforms
 
-	M.resolve_lighting_options.constants	= uniforms.ambient_and_fog.uniforms
+	M.apply_lighting_options.constants		= uniforms.ambient_and_fog.uniforms
 
 	-- post-processors
 	M.outline_options.constants				= uniforms.outline.uniforms
