@@ -8,9 +8,10 @@
 in vec2 var_texcoord0;
 in vec3 to_light;
 
+uniform sampler2D shadow_atlas;
 uniform sampler2D depth_buffer;
 uniform sampler2D normal_sampler;
-uniform sampler2D shadow_atlas;
+uniform sampler2D orm_sampler;
 
 uniform lighting_fp {
 	vec4 frustum_corner;
@@ -104,13 +105,14 @@ float shadow_calc(vec4 view_pos_re_cam, vec3 normal, mat4 mtx_light, vec2 offset
 }
 
 void main() {
-	vec4 normal_sample	= texture(normal_sampler, var_texcoord0);
 	float depth			= texture(depth_buffer, var_texcoord0).r;
 	float z				= linearizeDepth(depth, frustum_terms.xyz);
 	vec3 var_frag_pos	= viewPosFromLinearDepth(z, var_texcoord0, frustum_corner.xyz);
 	vec3 to_camera		= normalize(-var_frag_pos);
-	vec3 normal			= normalize(normal_sample.xyz * 2.0 - 1.0); // rescale/bias [0, 1] -> [-1, 1]
-	float shininess		= normal_sample.a * 255;
+	vec3 normal_sample	= texture(normal_sampler, var_texcoord0).rgb;
+	vec3 normal			= normalize(normal_sample * 2.0 - 1.0); // rescale/bias [0, 1] -> [-1, 1]
+	vec3 orm_sample		= texture(orm_sampler, var_texcoord0).rgb;
+	float shininess		= (1.0 - orm_sample.g) * 255;
 
 	float shadow = 1;
 	vec3 tint = vec3(0);
@@ -152,9 +154,6 @@ void main() {
 
 	float diff = diffuse(to_light, normal);
 	float spec = specular(to_camera, to_light, normal, shininess);
-	// diff = clamp(diff * tint, 0, 1); // consider (ao + 1) / 2
-	// spec = clamp(spec * tint, 0, 1);
 
-	// we only support white specular highlights for now, so omit mat_spec
-	light_out = normal_sample == vec4(0) ? vec4(0) : vec4(diff * tint, spec * shadow);
+	light_out = normal_sample == vec3(0) ? vec4(0) : vec4(diff * tint, spec * shadow);
 }

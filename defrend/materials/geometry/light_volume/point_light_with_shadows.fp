@@ -16,9 +16,10 @@ in float var_attn;
 in vec3 var_normal;
 #endif
 
+uniform samplerCube shadow_map;
 uniform sampler2D depth_buffer;
 uniform sampler2D normal_sampler;
-uniform samplerCube shadow_map;
+uniform sampler2D orm_sampler;
 
 uniform point_light_fp {
     vec4 frustum_corner;
@@ -68,13 +69,14 @@ void main() {
 	float z = linearizeDepth(depth, frustum_terms.xyz);
 	vec2 screen_uv = gl_FragCoord.xy / textureSize(depth_buffer, 0);
 	vec3 geom_pos = viewPosFromLinearDepth(z, screen_uv, frustum_corner.xyz);
-	vec4 normal_sample = texelFetch(normal_sampler, frag_coord, 0);
-	float shininess = normal_sample.a * 255;
+	vec3 normal_sample = texelFetch(normal_sampler, frag_coord, 0).rgb;
+	vec3 orm_sample = texelFetch(orm_sampler, frag_coord, 0).rgb;
+	float shininess = (1.0 - orm_sample.g) * 255;
 	vec3 to_light = var_center - geom_pos;
 	float d = length(to_light);
 	if (d > var_radius) discard;
 
-	vec3 normal = normalize(normal_sample.xyz * 2.0 - 1.0);
+	vec3 normal = normalize(normal_sample * 2.0 - 1.0);
 	float bias = mix(near_bias, far_bias, d / var_radius);
 	vec4 geom_pos_w = mtx_view_inv * vec4(geom_pos + normal * bias, 1.0);
 	vec3 geom_pos_l = geom_pos_w.xyz - var_center_w;

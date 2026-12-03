@@ -233,6 +233,7 @@ function update(self)
 	render.set_blend_func(graphics.BLEND_FACTOR_ONE, graphics.BLEND_FACTOR_ONE)
 	render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
+	render.enable_texture("orm_sampler", g_buffer, render_targets.G_BUFFER_ORM)
 	if settings.point_light.enabled then
 		render.draw(predicates.point_light, geometry_options)
 	end
@@ -257,6 +258,7 @@ function update(self)
 	end
 	render.disable_texture("depth_buffer")
 	render.disable_texture("normal_sampler")
+	render.disable_texture("orm_sampler")
 
 	render.disable_state(graphics.STATE_BLEND)
 

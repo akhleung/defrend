@@ -23,6 +23,7 @@ in float var_pcnt_start;
 
 uniform sampler2D depth_buffer;
 uniform sampler2D normal_sampler;
+uniform sampler2D orm_sampler;
 
 uniform spot_light_fp {
     vec4 frustum_corner;
@@ -37,16 +38,18 @@ void main() {
     float depth = texture(depth_buffer, texcoord).r;
 	float z = linearizeDepth(depth, frustum_terms.xyz);
 	vec3 geom_pos = viewPosFromLinearDepth(z, texcoord, frustum_corner.xyz);
-	vec4 normal_sample = texture(normal_sampler, texcoord);
-	float shininess = normal_sample.a * 255;
+	vec3 normal_sample = texture(normal_sampler, texcoord).rgb;
+	vec3 orm_sample = texture(orm_sampler, texcoord, 0).rgb;
+	float shininess = (1.0 - orm_sample.g) * 255;
 
 	vec3 to_light = var_source - geom_pos;
 	vec3 to_light_normalized = normalize(to_light);
 	float d = length(to_light);
 	float a = dot(normalize(geom_pos - var_source), var_light_dir);
 	if (a < var_spread || d > var_range || d < var_start) discard;
+
 	vec3 to_view = -geom_pos;
-	vec3 normal = normalize(normal_sample.xyz * 2.0 - 1.0);
+	vec3 normal = normalize(normal_sample * 2.0 - 1.0);
 	float diff = diffuse(to_light_normalized, normal);
 	float spec = specular(normalize(to_view), to_light_normalized, normal, shininess);
 	float attn_range = attn_inv_pow(d - var_start, var_range - var_start, var_range_attn);

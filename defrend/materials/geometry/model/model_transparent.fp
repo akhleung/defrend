@@ -38,8 +38,8 @@ void main() {
 	if (albedo.a < threshold) discard;
 	vec4 spec_glow	= texture(spec_glow_map, var_texcoord0);
 	albedo_out		= albedo;
-	normal_out		= vec4(perturb_normal() * 0.5 + 0.5, spec_glow.r);
-	orm_out			= vec4(0);
+	normal_out		= vec4(perturb_normal() * 0.5 + 0.5, 1.0);
+	orm_out			= vec4(0, 1.0 - spec_glow.r, 0, 1.0);
 	emissive_out	= vec4(albedo.rgb * spec_glow.g, 1.0);
 
 	#ifdef EDITOR

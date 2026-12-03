@@ -32,7 +32,7 @@ void main() {
 	vec4 albedo		= texture(albedo_map, var_texcoord0) * tint;
 	if (albedo.a < threshold) discard;
 	albedo_out		= albedo;
-	normal_out		= vec4(var_tbn[2] * 0.5 + 0.5, 0);
-	orm_out			= vec4(0);
+	normal_out		= vec4(var_tbn[2] * 0.5 + 0.5, 1.0);
+	orm_out			= vec4(0, 1.0, 0, 1.0);
 	emissive_out	= emissive;
 }
