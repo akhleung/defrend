@@ -22,9 +22,10 @@ in vec3 var_lat_axis;
 in float var_pcnt_start;
 #endif
 
+uniform sampler2D shadow_map;
 uniform sampler2D depth_buffer;
 uniform sampler2D normal_sampler;
-uniform sampler2D shadow_map;
+uniform sampler2D orm_sampler;
 
 uniform spot_light_fp {
 	mat4 mtx_view_inv;
@@ -96,8 +97,9 @@ void main() {
     float depth = texture(depth_buffer, texcoord).r;
 	float z = linearizeDepth(depth, frustum_terms.xyz);
 	vec3 geom_pos = viewPosFromLinearDepth(z, texcoord, frustum_corner.xyz);
-	vec4 normal_sample = texture(normal_sampler, texcoord);
-	float shininess = normal_sample.a * 255;
+	vec3 normal_sample = texture(normal_sampler, texcoord).rgb;
+	vec3 orm_sample = texture(orm_sampler, texcoord).rgb;
+	float shininess = (1.0 - orm_sample.g) * 255;
 
 	vec3 to_light = var_source - geom_pos;
 	vec3 to_light_normalized = normalize(to_light);
@@ -106,7 +108,7 @@ void main() {
 	if (a < var_spread || d > var_range || d < var_start) discard;
 
 	float d_from_start = d - var_start;
-	vec3 normal = normalize(normal_sample.xyz * 2.0 - 1.0);
+	vec3 normal = normalize(normal_sample * 2.0 - 1.0);
 	float bias = mix(near_bias, far_bias, d_from_start / (var_coverage));
 	vec4 geom_pos_s = mtx_light * mtx_view_inv * vec4(geom_pos + normal * bias, 1.0);
 	geom_pos_s /= geom_pos_s.w;

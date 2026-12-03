@@ -85,6 +85,10 @@ embedded_instances {
   "  id: \"output\"\n"
   "  component: \"/defrend/scripts/configurators/post_processing/output.script\"\n"
   "}\n"
+  "components {\n"
+  "  id: \"blend_transparent\"\n"
+  "  component: \"/defrend/scripts/configurators/post_processing/blend_transparent.script\"\n"
+  "}\n"
   ""
 }
 embedded_instances {

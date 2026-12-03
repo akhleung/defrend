@@ -16,6 +16,7 @@ uniform shadow_vp {
 out vec3 var_frag_pos;
 
 void main() {
-	var_frag_pos = (mtx_view * mtx_world * position).xyz;
-	gl_Position = mtx_viewproj * mtx_world * position;
+	vec4 p = mtx_world * position;
+	var_frag_pos = (mtx_view * p).xyz;
+	gl_Position = mtx_viewproj * p;
 }

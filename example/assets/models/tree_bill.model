@@ -18,7 +18,7 @@ materials {
 }
 materials {
   name: "material_1"
-  material: "/defrend/materials/geometry/model/model.material"
+  material: "/defrend/materials/geometry/model/model_transparent.material"
   textures {
     sampler: "albedo_map"
     texture: "/example/assets/models/texture.png"

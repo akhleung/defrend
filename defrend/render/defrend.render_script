@@ -1,10 +1,12 @@
 local settings				= require("defrend.render.settings")
+local render_state			= require("defrend.render.render_state")
 local visualizations		= require("defrend.render.visualizations")
 local render_targets		= require("defrend.render.resources.render_targets")
 local clear_options			= require("defrend.render.resources.clear_options")
 local draw_options			= require("defrend.render.resources.draw_options")
 local predicates			= require("defrend.render.resources.predicates")
 local post_processors		= require("defrend.render.post_processors")
+local blend_transparent		= require("defrend.render.post_processors.blend_transparent")
 local output				= require("defrend.render.post_processors.output")
 local fxaa					= require("defrend.render.post_processors.fxaa")
 local lights				= require("defrend.render.lights")
@@ -21,7 +23,7 @@ local directional_light_options
 local point_light_options
 local spot_light_options
 local ssao_options
-local resolve_lighting_options
+local apply_lighting_options
 
 local g_buffer
 
@@ -38,11 +40,12 @@ function init(self)
 	settings.resolution_x = render.get_window_width()
 	settings.resolution_y = render.get_window_height()
 
-	render_targets.init(true)
+	render_targets.init()
 	clear_options.init()
 	predicates.init()
 	draw_options.init()
 	post_processors.init()
+	blend_transparent.init() -- TODO: move this to its own configurator script
 
 	self.valid = render.get_window_width() > 0 and render.get_window_height() > 0
 
@@ -53,7 +56,7 @@ function init(self)
 	spot_light_options			= draw_options.spot_light_options
 	ssao_options				= draw_options.ssao_options
 	ssao_blur_options			= draw_options.ssao_blur_options
-	resolve_lighting_options	= draw_options.resolve_lighting_options
+	apply_lighting_options		= draw_options.apply_lighting_options
 
 	g_buffer = render_targets.get_g_buffer()
 
@@ -79,6 +82,11 @@ function init(self)
 			flag = "models_enabled",
 		},
 		{
+			name = "model_transparent_shadow_map_material",
+			predicate = predicates.model_transparent,
+			flag = "models_enabled",
+		},
+		{
 			name = "billboard_shadow_map_material",
 			predicate = predicates.billboard,
 			flag = "billboards_enabled",
@@ -93,6 +101,11 @@ function init(self)
 		{
 			name = "model_cubemap_material",
 			predicate = predicates.model,
+			flag = "models_enabled",
+		},
+		{
+			name = "model_transparent_cubemap_material",
+			predicate = predicates.model_transparent,
 			flag = "models_enabled",
 		},
 		{
@@ -152,15 +165,17 @@ function update(self)
 	-- render geometries into g-buffer --
 	if settings.geometry.models_enabled then
 		render.draw(predicates.model, geometry_options)
-		render.draw(predicates.shadowless_model, geometry_options)
+		render.draw(predicates.model_shadowless, geometry_options)
+		render.draw(predicates.model_transparent, geometry_options)
+		render.draw(predicates.model_transparent_shadowless, geometry_options)
 	end
 	if settings.geometry.billboards_enabled then
 		render.draw(predicates.billboard, geometry_options)
-		render.draw(predicates.shadowless_billboard, geometry_options)
+		render.draw(predicates.billboard_shadowless, geometry_options)
 	end
 	if settings.geometry.sprites_enabled then
 		render.draw(predicates.sprite, geometry_options)
-		render.draw(predicates.shadowless_sprite, geometry_options)
+		render.draw(predicates.sprite_shadowless, geometry_options)
 	end
 
 	-- copy normals and depth buffer to avoid feedback loop when rendering decals into g-buffer --
@@ -177,22 +192,29 @@ function update(self)
 	render.disable_texture("depth_buffer")
 	render.disable_material()
 	-- render decals into g-buffer --
-	-- The usual back-face culling will prevent decals from rendering when the camera is inside a projector box. But
-	-- front-face culling requires depth testing to be disabled, since the back faces of the projector box will be
-	-- occluded by the receiving surface. For now, we'll use back-face culling; projector boxes should be made as
-	-- small and thin as possible, and hug the receiving surface as closely as possible. At some point it may be
-	-- necessary to use collision triggers to detect when the camera is inside a projector, and mark it so that it can
-	-- be rendered separately.
-	render_targets.ping_pong()
+	-- The usual back-face culling will prevent a decal from rendering when the camera is inside its projector box.
+	-- But front-face culling requires depth testing to be disabled or reversed, since the back faces of the projector
+	-- box will be occluded by the receiving surface. For now, we'll use back-face culling; projector boxes should be
+	-- made as small and thin as possible, and hug the receiving surface as closely as possible. At some point it may
+	-- be necessary to use collision triggers to detect when the camera is inside a projector, and mark it so that it
+	-- can be rendered separately.
 	render.set_depth_mask(false)
 	render.set_render_target(g_buffer)
 	render.set_camera(cam, cull)
 	if settings.geometry.decals_enabled then
+		render.enable_state(graphics.STATE_BLEND)
+		render.set_blend_func_separate(
+			graphics.BLEND_FACTOR_SRC_ALPHA				--[[@as number]],
+			graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA	--[[@as number]],
+			graphics.BLEND_FACTOR_ONE					--[[@as number]],
+			graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA	--[[@as number]]
+		)
 		render.enable_texture("g_normal_map", render_targets.get_spare(), render_targets.SPARE_COLOR)
 		render.enable_texture("depth_buffer", render_targets.get_spare(), render_targets.SPARE_DEPTH)
 		render.draw(predicates.decal, geometry_options)
 		render.disable_texture("g_normal_map")
 		render.disable_texture("depth_buffer")
+		render.disable_state(graphics.STATE_BLEND)
 	end
 
 	-- render the skybox --
@@ -205,7 +227,7 @@ function update(self)
 
 	render.draw_debug3d()
 
-	-- render light volumes into the light reflectance buffer --
+	-- render light volumes into the light accumulation buffer --
 	-- Since we copied g-buffer depth into the spare target's depth buffer for decal rendering, the latter can be used
 	-- for the early depth test when rendering light volumes into the spare target. In order to allow the camera to
 	-- move inside light volumes without culling them, we'll use front-face culling and reverse the depth test. While
@@ -219,6 +241,7 @@ function update(self)
 	render.set_blend_func(graphics.BLEND_FACTOR_ONE, graphics.BLEND_FACTOR_ONE)
 	render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
+	render.enable_texture("orm_sampler", g_buffer, render_targets.G_BUFFER_ORM)
 	if settings.point_light.enabled then
 		render.draw(predicates.point_light, geometry_options)
 	end
@@ -243,6 +266,7 @@ function update(self)
 	end
 	render.disable_texture("depth_buffer")
 	render.disable_texture("normal_sampler")
+	render.disable_texture("orm_sampler")
 
 	render.disable_state(graphics.STATE_BLEND)
 
@@ -292,12 +316,14 @@ function update(self)
 	render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
 	render.enable_texture("albedo_sampler", g_buffer, render_targets.G_BUFFER_ALBEDO)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
+	render.enable_texture("emissive_sampler", g_buffer, render_targets.G_BUFFER_EMISSIVE)
 	render.enable_texture("ssao_sampler", render_targets.get_post_source(), render_targets.POST_COLOR)
 	render.enable_texture("light_sampler", render_targets.get_spare(), render_targets.POST_COLOR)
-	render.draw(predicates.screen, resolve_lighting_options)
+	render.draw(predicates.screen, apply_lighting_options)
 	render.disable_texture("depth_buffer")
 	render.disable_texture("albedo_sampler")
 	render.disable_texture("normal_sampler")
+	render.disable_texture("emissive_sampler")
 	render.disable_texture("ssao_sampler")
 	render.disable_texture("light_sampler")
 
@@ -310,13 +336,18 @@ function update(self)
 
 	-- render all the post-processors
 	post_processors.update()
-	render_targets.ping_pong()
+	-- blend dithered transparent pixels
+	if settings.blend_transparent.enabled then
+		render_targets.ping_pong()
+		blend_transparent.update()
+	end
 	-- perform gamma-correction, tone-mapping, and other color adjustments
 	if settings.output.enabled then
-		output.update()
 		render_targets.ping_pong()
+		output.update()
 	end
 	-- anti-alias and blit to screen
+	render_targets.ping_pong()
 	if settings.fxaa.enabled then
 		fxaa.update()
 	else
@@ -346,6 +377,10 @@ local function update_camera_uniforms()
 	frustum_terms.y		= frustum_corner.z + frustum_corner.w
 	frustum_terms.z		= frustum_corner.z - frustum_corner.w
 
+	render_state.frustum_corner = frustum_corner
+	render_state.frustum_terms	= frustum_terms
+
+	shadow_options.constants.frustum_corner				= frustum_corner
 	geometry_options.constants.frustum_corner			= frustum_corner
 	geometry_options.constants.frustum_terms			= frustum_terms
 	point_light_options.constants.frustum_corner		= frustum_corner
@@ -355,8 +390,10 @@ local function update_camera_uniforms()
 	ssao_options.constants.frustum_corner				= frustum_corner
 	ssao_options.constants.frustum_terms				= frustum_terms
 	ssao_blur_options.constants.frustum_terms			= frustum_terms
-	resolve_lighting_options.constants.frustum_corner	= frustum_corner
-	resolve_lighting_options.constants.frustum_terms	= frustum_terms
+	apply_lighting_options.constants.frustum_corner		= frustum_corner
+	apply_lighting_options.constants.frustum_terms		= frustum_terms
+
+	-- TODO: encapsulate the following using the render_state module
 	outline_options.constants.frustum_corner			= frustum_corner
 	outline_options.constants.frustum_terms				= frustum_terms
 	dof_coc_options.constants.frustum_terms				= frustum_terms

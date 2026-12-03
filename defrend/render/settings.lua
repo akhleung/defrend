@@ -1,4 +1,5 @@
 local M = {
+	adapter_info = graphics.get_adapter_info(),
 	resolution_x = 0,
 	resolution_y = 0,
 	scene_camera_url = nil,
@@ -136,6 +137,11 @@ local M = {
 		downsamples = 2,
 		coc_threshold = 0.005,
 		coc_visualization = 0,
+	},
+	blend_transparent = {
+		enabled = true,
+		radius = 1, -- unused for now
+		depth_threshold = 0.2, -- unused for now
 	},
 	fxaa = {
 		enabled = true,

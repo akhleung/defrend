@@ -1,0 +1,50 @@
+#version 420 core
+
+in vec4 position;
+in vec3 normal;
+in vec4 tangent;
+in vec2 texcoord0;
+in float hash_factor;
+#ifndef EDITOR
+in mat4 mtx_world;
+#endif
+
+uniform model_vp {
+    vec4 frustum_corner;
+    #ifdef EDITOR
+    mat4 mtx_world;
+    #endif
+    mat4 mtx_normal;
+    mat4 mtx_viewproj;
+    mat4 mtx_view;
+};
+
+out vec3 var_frag_pos;
+out vec2 var_texcoord0;
+out mat3 var_tbn;
+out flat float var_hash_factor;
+out flat float var_depth;
+
+void main() {
+    vec4 p = mtx_world * position;
+    mat3 mtx_normal3 = mat3(mtx_normal);
+    vec3 N = normalize(mtx_normal3 * normal);
+    vec3 T;
+    if (tangent.xyz == vec3(0)) {
+        // if there are no tangents, create an ad-hoc tangent frame based on the orientation of the normal
+        vec3 absN = abs(N.xyz);
+        bool vertical = absN.y > absN.x && absN.y > absN.z;
+        T = normalize(cross(N, vertical ? vec3(1, 0, 0) : vec3(0, 1, 0)));
+    } else {
+        T = normalize(mtx_normal3 * tangent.xyz);
+        T = normalize(T - dot(T, N) * N);
+    }
+    vec3 B = cross(N, T) * tangent.w;
+    mat3 TBN = mat3(T, B, N);
+    var_frag_pos = (mtx_view * p).xyz;
+    var_texcoord0 = texcoord0;
+    var_tbn = TBN;
+    gl_Position = mtx_viewproj * p;
+    var_hash_factor = hash_factor;
+    var_depth = (mtx_view * mtx_world * vec4(0, 0, 0, 1)).z / (frustum_corner.z - frustum_corner.w);
+}

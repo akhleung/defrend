@@ -3,15 +3,11 @@
 in vec4 position;
 in vec2 texcoord0;
 in vec3 normal;
-// Uncomment the following two ifdefs if editor performance bogs down, since it doesn't handle instanced materials well.
-// #ifndef EDITOR
+in float hash_factor;
 in mat4 mtx_world;
-// #endif
 
 uniform model_vp {
-	// #ifdef EDITOR
-	// mat4 mtx_world;
-	// #endif
+    vec4 frustum_corner;
 	mat4 mtx_view;
 	mat4 mtx_proj;
 	mat4 mtx_view_inv;
@@ -19,9 +15,10 @@ uniform model_vp {
 };
 
 out vec3 var_frag_pos;
-out vec3 var_normal;
 out vec2 var_texcoord0;
 out mat3 var_tbn;
+out flat float var_hash_factor;
+out flat float var_depth;
 
 float y_constraint_factor = params.x;
 bool ignore_z_rotation = bool(params.y);
@@ -69,8 +66,9 @@ void main() {
 	var_tbn = mat3(T, B, N);
 
 	var_frag_pos = (mtx_view * vec4(position_w, 1.0)).xyz;
-	var_normal = N;
 	var_texcoord0 = texcoord0;
 
 	gl_Position = mtx_proj * vec4(var_frag_pos, 1.0);
+    var_hash_factor = hash_factor;
+    var_depth = (mtx_view * mtx_world * vec4(0, 0, 0, 1)).z / (frustum_corner.z - frustum_corner.w);
 }

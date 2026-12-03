@@ -1,7 +1,7 @@
-name: "sprite"
-tags: "shadowless_sprite"
-vertex_program: "/defrend/materials/geometry/billboard/billboard.vp"
-fragment_program: "/defrend/materials/geometry/billboard/billboard.fp"
+name: "sprite_shadow_map"
+tags: "sprite"
+vertex_program: "/defrend/materials/geometry/billboard/shadow/billboard_shadow_map.vp"
+fragment_program: "/defrend/materials/geometry/model/shadow/model_transparent_shadow_map.fp"
 vertex_constants {
   name: "mtx_proj"
   type: CONSTANT_TYPE_PROJECTION
@@ -18,27 +18,20 @@ vertex_constants {
   name: "params"
   type: CONSTANT_TYPE_USER
   value {
-    x: 0.5
+  }
+}
+fragment_constants {
+  name: "tint"
+  type: CONSTANT_TYPE_USER_COLOR
+  value {
+    x: 1.0
+    y: 1.0
+    z: 1.0
+    w: 1.0
   }
 }
 samplers {
   name: "albedo_map"
-  wrap_u: WRAP_MODE_REPEAT
-  wrap_v: WRAP_MODE_REPEAT
-  filter_min: FILTER_MODE_MIN_NEAREST
-  filter_mag: FILTER_MODE_MAG_NEAREST
-  max_anisotropy: 0.0
-}
-samplers {
-  name: "normal_map"
-  wrap_u: WRAP_MODE_REPEAT
-  wrap_v: WRAP_MODE_REPEAT
-  filter_min: FILTER_MODE_MIN_NEAREST
-  filter_mag: FILTER_MODE_MAG_NEAREST
-  max_anisotropy: 0.0
-}
-samplers {
-  name: "spec_glow_map"
   wrap_u: WRAP_MODE_REPEAT
   wrap_v: WRAP_MODE_REPEAT
   filter_min: FILTER_MODE_MIN_NEAREST

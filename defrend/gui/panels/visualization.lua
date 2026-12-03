@@ -32,6 +32,10 @@ return function (self)
 		visualize.option = "g_albedo"
 	end
 
+	if imgui.radio_button("G-buffer alpha", visualize.option == "g_alpha") then
+		visualize.option = "g_alpha"
+	end
+
 	if imgui.radio_button("G-buffer normals", visualize.option == "g_normals") then
 		visualize.option = "g_normals"
 	end

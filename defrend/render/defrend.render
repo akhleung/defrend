@@ -17,7 +17,7 @@ render_resources {
 }
 render_resources {
   name: "model_shadow_map_material"
-  path: "/defrend/materials/geometry/model/model_shadow_map.material"
+  path: "/defrend/materials/geometry/model/shadow/model_shadow_map.material"
 }
 render_resources {
   name: "point_light_material"
@@ -97,7 +97,7 @@ render_resources {
 }
 render_resources {
   name: "billboard_shadow_map_material"
-  path: "/defrend/materials/geometry/billboard/billboard_shadow_map.material"
+  path: "/defrend/materials/geometry/billboard/shadow/billboard_shadow_map.material"
 }
 render_resources {
   name: "ssao_blur_material"
@@ -129,19 +129,19 @@ render_resources {
 }
 render_resources {
   name: "model_cubemap_material"
-  path: "/defrend/materials/geometry/model/model_cubemap.material"
+  path: "/defrend/materials/geometry/model/shadow/model_cubemap.material"
 }
 render_resources {
   name: "billboard_cubemap_material"
-  path: "/defrend/materials/geometry/billboard/billboard_cubemap.material"
+  path: "/defrend/materials/geometry/billboard/shadow/billboard_cubemap.material"
 }
 render_resources {
   name: "directional_light_with_shadows_material"
   path: "/defrend/materials/screen/lighting/directional_light_with_shadows.material"
 }
 render_resources {
-  name: "shadowless_model_material"
-  path: "/defrend/materials/geometry/model/shadowless_model.material"
+  name: "model_shadowless_material"
+  path: "/defrend/materials/geometry/model/model_shadowless.material"
 }
 render_resources {
   name: "cubemap_r_material"
@@ -153,9 +153,25 @@ render_resources {
 }
 render_resources {
   name: "sprite_shadow_map_material"
-  path: "/defrend/materials/geometry/billboard/sprite_shadow_map.material"
+  path: "/defrend/materials/geometry/billboard/shadow/sprite_shadow_map.material"
 }
 render_resources {
   name: "sprite_cubemap_material"
-  path: "/defrend/materials/geometry/billboard/sprite_cubemap.material"
+  path: "/defrend/materials/geometry/billboard/shadow/sprite_cubemap.material"
+}
+render_resources {
+  name: "model_transparent_shadow_map_material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_shadow_map.material"
+}
+render_resources {
+  name: "model_transparent_cubemap_material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_cubemap.material"
+}
+render_resources {
+  name: "model_transparent_shadowless_material"
+  path: "/defrend/materials/geometry/model/model_transparent_shadowless.material"
+}
+render_resources {
+  name: "blend_transparent_material"
+  path: "/defrend/materials/screen/blend_transparent/blend_transparent.material"
 }

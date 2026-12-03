@@ -17,6 +17,7 @@ in vec3 var_normal;
 
 uniform sampler2D depth_buffer;
 uniform sampler2D normal_sampler;
+uniform sampler2D orm_sampler;
 
 uniform point_light_fp {
     vec4 frustum_corner;
@@ -26,17 +27,20 @@ uniform point_light_fp {
 layout(location = 0) out vec4 light_out;
 
 void main() {
-	vec2 texcoord = gl_FragCoord.xy / textureSize(depth_buffer, 0);
-    float depth = texture(depth_buffer, texcoord).r;
+	ivec2 frag_coord = ivec2(gl_FragCoord.xy);
+	float depth = texelFetch(depth_buffer, frag_coord, 0).r;
 	float z = linearizeDepth(depth, frustum_terms.xyz);
-	vec3 geom_pos = viewPosFromLinearDepth(z, texcoord, frustum_corner.xyz);
-	vec4 normal_sample = texture(normal_sampler, texcoord);
-	float shininess = normal_sample.a * 255;
+	vec2 screen_uv = gl_FragCoord.xy / textureSize(depth_buffer, 0);
+	vec3 geom_pos = viewPosFromLinearDepth(z, screen_uv, frustum_corner.xyz);
+	vec3 normal_sample = texelFetch(normal_sampler, frag_coord, 0).rgb;
+	vec3 orm_sample = texelFetch(orm_sampler, frag_coord, 0).rgb;
+	float shininess = (1.0 - orm_sample.g) * 255;
 	vec3 to_light = var_center - geom_pos;
 	float d = length(to_light);
 	if (d > var_radius) discard;
+
 	vec3 to_view = -geom_pos;
-	vec3 normal = normalize(normal_sample.xyz * 2.0 - 1.0);
+	vec3 normal = normalize(normal_sample * 2.0 - 1.0);
 	vec3 to_light_normalized = normalize(to_light);
 	float diff = diffuse(to_light_normalized, normal);
 	float spec = specular(normalize(to_view), to_light_normalized, normal, shininess);

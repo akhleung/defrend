@@ -1,0 +1,28 @@
+name: "gaussian_blur"
+tags: "screen"
+vertex_program: "/defrend/materials/screen/screen.vp"
+fragment_program: "/defrend/materials/screen/blend_transparent/blend_transparent.fp"
+fragment_constants {
+  name: "delta"
+  type: CONSTANT_TYPE_USER
+  value {
+  }
+}
+samplers {
+  name: "color_sampler"
+  wrap_u: WRAP_MODE_CLAMP_TO_EDGE
+  wrap_v: WRAP_MODE_CLAMP_TO_EDGE
+  filter_min: FILTER_MODE_MIN_NEAREST
+  filter_mag: FILTER_MODE_MAG_NEAREST
+  max_anisotropy: 0.0
+  wrap_w: WRAP_MODE_CLAMP_TO_EDGE
+}
+samplers {
+  name: "g_albedo"
+  wrap_u: WRAP_MODE_CLAMP_TO_EDGE
+  wrap_v: WRAP_MODE_CLAMP_TO_EDGE
+  filter_min: FILTER_MODE_MIN_NEAREST
+  filter_mag: FILTER_MODE_MAG_NEAREST
+  max_anisotropy: 0.0
+  wrap_w: WRAP_MODE_CLAMP_TO_EDGE
+}

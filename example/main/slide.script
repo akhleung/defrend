@@ -1,0 +1,6 @@
+go.property("period", 16)
+go.property("distance", 5)
+
+function init(self)
+	go.animate(".", "position.z", go.PLAYBACK_LOOP_PINGPONG, go.get_position(".").z + self.distance, go.EASING_LINEAR, self.period)
+end

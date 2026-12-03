@@ -14,8 +14,9 @@ local bloom_panel				= require("defrend.gui.panels.bloom")
 local dilate_panel				= require("defrend.gui.panels.dilate")
 local gaussian_panel			= require("defrend.gui.panels.gaussian")
 local kawase_panel				= require("defrend.gui.panels.dual_kawase")
-local fxaa_panel				= require("defrend.gui.panels.fxaa")
+local blend_transparent_panel	= require("defrend.gui.panels.blend_transparent")
 local output_panel				= require("defrend.gui.panels.output")
+local fxaa_panel				= require("defrend.gui.panels.fxaa")
 
 local post_processors	= require("defrend.render.post_processors")
 
@@ -137,6 +138,12 @@ function update(self, dt)
 	end
 
 	imgui.separator()
+
+	local opened = imgui.tree_node("Blend dithered transparency")
+	if opened then
+		blend_transparent_panel(self)
+		imgui.tree_pop()
+	end
 
 	local opened = imgui.tree_node("Color adjustment")
 	if opened then
