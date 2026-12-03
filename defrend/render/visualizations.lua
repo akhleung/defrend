@@ -10,6 +10,11 @@ local visualizations = {
 		get_render_target = render_targets.get_g_buffer,
 		attachment = render_targets.G_BUFFER_ALBEDO,
 	},
+	g_alpha = {
+		material = "copy_a_material",
+		get_render_target = render_targets.get_g_buffer,
+		attachment = render_targets.G_BUFFER_ALBEDO,
+	},
 	g_normals = {
 		material = "copy_rgb_material",
 		get_render_target = render_targets.get_g_buffer,

@@ -8,7 +8,7 @@ layout(location = 0) out vec4 frag_color;
 layout(location = 1) out vec4 frag_normal;
 
 void main() {
-	frag_color = vec4(texture(cubemap, var_texcoord0).rgb, 0);
+	frag_color = texture(cubemap, var_texcoord0);
 	frag_normal = vec4(0);
 
 	#ifdef EDITOR

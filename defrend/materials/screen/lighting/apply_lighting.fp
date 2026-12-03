@@ -37,12 +37,12 @@ void main() {
 	vec4 normal_sample		= texture(normal_sampler, var_texcoord0);
 	vec4 emissive_sample	= texture(emissive_sampler, var_texcoord0);
 	vec4 light_sample		= texture(light_sampler, var_texcoord0);
-	vec4 light_diff			= vec4(light_sample.rgb, 1.0);
-	vec4 light_spec			= vec4(light_sample.rgb * light_sample.a, 1.0);
+	vec3 light_diff			= light_sample.rgb;
+	vec3 light_spec			= light_sample.rgb * light_sample.a;
 
 	float depth			= texture(depth_buffer, var_texcoord0).r;
 	float z				= linearizeDepth(depth, frustum_terms.xyz);
-	vec3 var_frag_pos	= viewPosFromLinearDepth(z, var_texcoord0, frustum_corner.xyz);
+	vec3  var_frag_pos	= viewPosFromLinearDepth(z, var_texcoord0, frustum_corner.xyz);
 
 	float ao = texture(ssao_sampler, var_texcoord0).r;
 	float occ_amb = OCCLUDE_DIRECT ? 1 : ao;
@@ -50,17 +50,12 @@ void main() {
 	float emissive = ceil(emissive_sample.r);
 	vec4 mat_diff = vec4(srgb_to_linear(albedo_sample.rgb), albedo_sample.a);
 
-	vec4 color = ambient_color * occ_amb * mat_diff; // TODO: omit alpha from the calculations
-	color += mat_diff * (light_diff + emissive);
+	vec3 color = ambient_color.rgb * occ_amb * mat_diff.rgb;
+	color += mat_diff.rgb * (light_diff + emissive);
 	color *= occ_all; // consider (ao + 1) / 2
 	color += light_spec; // we only support white specular highlights for now, so no mat_spec
 
-	// vec4 color = ambient_color * mat_diff * ao;
-	// we only support white specular highlights for now, so no mat_spec
-	// color += mat_diff * clamp(light_diff + emissive, 0, 1) * ao + light_spec; // consider (ao + 1) / 2
-
 	float fog_intensity = smoothstep(FOG_NEAR, FOG_FAR, -var_frag_pos.z);
-	color = mix(color, fog_color, fog_intensity);
-	color.a = mat_diff.a;
-	frag_color = normal_sample == vec4(0) ? mat_diff : color;
+	color = mix(color, fog_color.rgb, fog_intensity);
+	frag_color = normal_sample == vec4(0) ? mat_diff : vec4(color, mat_diff.a);
 }

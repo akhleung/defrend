@@ -20,6 +20,7 @@ go.property("gamma_correction", true)
 go.property("debanding", true)
 
 local function do_init(self)
+	settings.enabled	= self.enabled
 	settings.mode		= MODES[self.tone_mapping_mode] or 1
 	settings.exposure	= self.exposure
 	settings.white		= self.white_point

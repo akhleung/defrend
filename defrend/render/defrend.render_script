@@ -1,10 +1,12 @@
 local settings				= require("defrend.render.settings")
+local render_state			= require("defrend.render.render_state")
 local visualizations		= require("defrend.render.visualizations")
 local render_targets		= require("defrend.render.resources.render_targets")
 local clear_options			= require("defrend.render.resources.clear_options")
 local draw_options			= require("defrend.render.resources.draw_options")
 local predicates			= require("defrend.render.resources.predicates")
 local post_processors		= require("defrend.render.post_processors")
+local blend_transparent		= require("defrend.render.post_processors.blend_transparent")
 local output				= require("defrend.render.post_processors.output")
 local fxaa					= require("defrend.render.post_processors.fxaa")
 local lights				= require("defrend.render.lights")
@@ -43,6 +45,7 @@ function init(self)
 	predicates.init()
 	draw_options.init()
 	post_processors.init()
+	blend_transparent.init() -- TODO: move this to its own configurator script
 
 	self.valid = render.get_window_width() > 0 and render.get_window_height() > 0
 
@@ -323,13 +326,18 @@ function update(self)
 
 	-- render all the post-processors
 	post_processors.update()
-	render_targets.ping_pong()
+	-- blend dithered transparent pixels
+	if settings.blend_transparent.enabled then
+		render_targets.ping_pong()
+		blend_transparent.update()
+	end
 	-- perform gamma-correction, tone-mapping, and other color adjustments
 	if settings.output.enabled then
-		output.update()
 		render_targets.ping_pong()
+		output.update()
 	end
 	-- anti-alias and blit to screen
+	render_targets.ping_pong()
 	if settings.fxaa.enabled then
 		fxaa.update()
 	else
@@ -359,6 +367,9 @@ local function update_camera_uniforms()
 	frustum_terms.y		= frustum_corner.z + frustum_corner.w
 	frustum_terms.z		= frustum_corner.z - frustum_corner.w
 
+	render_state.frustum_corner = frustum_corner
+	render_state.frustum_terms	= frustum_terms
+
 	shadow_options.constants.frustum_corner				= frustum_corner
 	geometry_options.constants.frustum_corner			= frustum_corner
 	geometry_options.constants.frustum_terms			= frustum_terms
@@ -371,6 +382,8 @@ local function update_camera_uniforms()
 	ssao_blur_options.constants.frustum_terms			= frustum_terms
 	apply_lighting_options.constants.frustum_corner		= frustum_corner
 	apply_lighting_options.constants.frustum_terms		= frustum_terms
+
+	-- TODO: encapsulate the following using the render_state module
 	outline_options.constants.frustum_corner			= frustum_corner
 	outline_options.constants.frustum_terms				= frustum_terms
 	dof_coc_options.constants.frustum_terms				= frustum_terms

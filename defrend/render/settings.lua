@@ -138,6 +138,11 @@ local M = {
 		coc_threshold = 0.005,
 		coc_visualization = 0,
 	},
+	blend_transparent = {
+		enabled = true,
+		radius = 1, -- unused for now
+		depth_threshold = 0.2, -- unused for now
+	},
 	fxaa = {
 		enabled = true,
 		iterations = 3,

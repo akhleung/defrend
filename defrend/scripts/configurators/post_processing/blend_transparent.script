@@ -1,0 +1,15 @@
+local settings = require("defrend.render.settings").blend_transparent
+
+go.property("enabled", true)
+
+local function do_init(self)
+	settings.enabled = self.enabled
+end
+
+function init(self)
+	do_init(self)
+end
+
+function on_reload(self)
+	do_init(self)
+end

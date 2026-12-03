@@ -171,3 +171,7 @@ render_resources {
   name: "model_transparent_shadowless_material"
   path: "/defrend/materials/geometry/model/model_transparent_shadowless.material"
 }
+render_resources {
+  name: "blend_transparent_material"
+  path: "/defrend/materials/screen/blend_transparent/blend_transparent.material"
+}
