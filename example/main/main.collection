@@ -1398,6 +1398,26 @@ instances {
     z: 40.0
   }
 }
+instances {
+  id: "defold_decal1"
+  prototype: "/example/main/defold_decal.go"
+  position {
+    x: 34.0
+    y: 19.0
+    z: -30.0
+  }
+  rotation {
+    x: -0.9167787
+    y: 7.9533985E-17
+    z: 1.0211134E-16
+    w: 0.3993956
+  }
+  scale3 {
+    x: 8.0
+    y: 8.0
+    z: 8.0
+  }
+}
 collection_instances {
   id: "defrend"
   collection: "/defrend/defrend.collection"
@@ -3862,6 +3882,7 @@ embedded_instances {
 }
 embedded_instances {
   id: "scene2"
+  children: "defold_decal1"
   children: "floor1"
   children: "ice_balls"
   children: "ice_cube"
