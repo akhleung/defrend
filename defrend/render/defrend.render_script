@@ -7,7 +7,7 @@ local draw_options			= require("defrend.render.resources.draw_options")
 local predicates			= require("defrend.render.resources.predicates")
 local post_processors		= require("defrend.render.post_processors")
 local blend_transparent		= require("defrend.render.post_processors.blend_transparent")
-local output				= require("defrend.render.post_processors.output")
+local color_correction		= require("defrend.render.post_processors.color_correction")
 local fxaa					= require("defrend.render.post_processors.fxaa")
 local lights				= require("defrend.render.lights")
 local msgs					= require("defrend.messages")
@@ -337,9 +337,9 @@ function update(self)
 		blend_transparent.update()
 	end
 	-- perform gamma-correction, tone-mapping, and other color adjustments
-	if settings.output.enabled then
+	if settings.color_correction.enabled then
 		render_targets.ping_pong()
-		output.update()
+		color_correction.update()
 	end
 	-- anti-alias and blit to screen
 	render_targets.ping_pong()

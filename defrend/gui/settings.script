@@ -15,7 +15,7 @@ local dilate_panel				= require("defrend.gui.panels.dilate")
 local gaussian_panel			= require("defrend.gui.panels.gaussian")
 local kawase_panel				= require("defrend.gui.panels.dual_kawase")
 local blend_transparent_panel	= require("defrend.gui.panels.blend_transparent")
-local output_panel				= require("defrend.gui.panels.output")
+local color_correction_panel	= require("defrend.gui.panels.color_correction")
 local fxaa_panel				= require("defrend.gui.panels.fxaa")
 
 local post_processors	= require("defrend.render.post_processors")
@@ -145,9 +145,9 @@ function update(self, dt)
 		imgui.tree_pop()
 	end
 
-	local opened = imgui.tree_node("Color adjustment")
+	local opened = imgui.tree_node("Color correction")
 	if opened then
-		output_panel(self)
+		color_correction_panel(self)
 		imgui.tree_pop()
 	end
 

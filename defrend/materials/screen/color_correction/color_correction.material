@@ -1,6 +1,6 @@
-name: "output"
+name: "collor_correction"
 vertex_program: "/defrend/materials/screen/screen.vp"
-fragment_program: "/defrend/materials/screen/output/output.fp"
+fragment_program: "/defrend/materials/screen/color_correction/color_correction.fp"
 fragment_constants {
   name: "tonemapping_params"
   type: CONSTANT_TYPE_USER

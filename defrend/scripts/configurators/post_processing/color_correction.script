@@ -1,12 +1,12 @@
-local settings	= require("defrend.render.settings").output
-local output_pp	= require("defrend.render.post_processors.output")
+local settings	= require("defrend.render.settings").color_correction
+local color		= require("defrend.render.post_processors.color_correction")
 
 local MODES = {
 	Linear		= 1,
 	Reinhard	= 2,
 	Filmic		= 3,
 	Aces		= 4,
-	AGX			= 5,
+	AgX			= 5,
 }
 
 go.property("enabled", true)
@@ -29,7 +29,7 @@ local function do_init(self)
 	settings.saturation	= self.saturation
 	settings.gamma		= self.gamma_correction
 	settings.debanding	= self.debanding
-	output_pp.init()
+	color.init()
 end
 
 function init(self)

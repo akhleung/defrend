@@ -143,11 +143,7 @@ local M = {
 		radius = 1, -- unused for now
 		depth_threshold = 0.2, -- unused for now
 	},
-	fxaa = {
-		enabled = true,
-		iterations = 3,
-	},
-	output = {
+	color_correction = {
 		enabled = true,
 		mode = 1,
 		exposure = 1,
@@ -157,6 +153,10 @@ local M = {
 		saturation = 1,
 		gamma = true,
 		debanding = true,
+	},
+	fxaa = {
+		enabled = true,
+		iterations = 3,
 	},
 	visualize = {
 		option = nil,

@@ -1,12 +1,12 @@
-local settings	= require("defrend.render.settings").output
-local output_pp = require("defrend.render.post_processors.output")
+local settings	= require("defrend.render.settings").color_correction
+local color		= require("defrend.render.post_processors.color_correction")
 
 local MODES = {
 	"Linear",
 	"Reinhard",
 	"Filmic",
 	"Aces",
-	"AGX",
+	"AgX",
 }
 
 return function (self)
@@ -70,7 +70,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		output_pp.init()
+		color.init()
 		uniforms_changed = false
 	end
 
