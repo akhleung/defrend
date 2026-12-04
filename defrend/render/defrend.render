@@ -53,7 +53,7 @@ render_resources {
 }
 render_resources {
   name: "outline_material"
-  path: "/defrend/materials/screen/color_correction/color_correction.material"
+  path: "/defrend/materials/screen/outline/outline.material"
 }
 render_resources {
   name: "glow_color_material"
