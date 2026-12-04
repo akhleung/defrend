@@ -6,9 +6,8 @@ local M = {
 	scene_camera_inv = vmath.matrix4(),
 	geometry = {
 		models_enabled = true,
-		sprites_enabled = true,
 		billboards_enabled = true,
-		particles_enabled = true,
+		sprites_enabled = true,
 		decals_enabled = true,
 		skybox_enabled = true,
 	},
