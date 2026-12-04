@@ -15,8 +15,6 @@ local M = {
 	gaussian_blur		= { uniforms = render.constant_buffer() },
 	dual_kawase_blur	= { uniforms = render.constant_buffer() },
 	dilate				= { uniforms = render.constant_buffer() },
-	dof_coc				= { uniforms = render.constant_buffer() },
-	dof_blur			= { uniforms = render.constant_buffer() },
 	kuwahara_blur		= { uniforms = render.constant_buffer() },
 	fxaa				= { uniforms = render.constant_buffer() },
 }
@@ -135,21 +133,6 @@ function M.dilate.init()
 	dilate_params.z = dilate.radius
 	dilate_params.w = dilate.separation
 	M.dilate.uniforms.params = dilate_params
-end
-
-local dof = settings.dof
-local dof_coc_params = vmath.vector4()
-local dof_blur_params = vmath.vector4()
-function M.dof_coc.init()
-	dof_coc_params.x = dof.focal_depth
-	dof_coc_params.y = dof.blur_start
-	dof_coc_params.z = dof.blur_full
-	dof_blur_params.x = dof.blur_samples
-	dof_blur_params.y = dof.blur_radius
-	dof_blur_params.z = dof.coc_threshold
-	dof_blur_params.w = dof.coc_visualization
-	M.dof_coc.uniforms.params = dof_coc_params
-	M.dof_blur.uniforms.params = dof_blur_params
 end
 
 local kuwahara_blur = settings.kuwahara_blur

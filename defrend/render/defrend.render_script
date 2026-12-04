@@ -355,8 +355,6 @@ function update(self)
 	render_gui()
 end
 
-local dof_coc_options	= draw_options.dof_coc_options
-local dof_blur_options	= draw_options.dof_blur_options
 local function update_camera_uniforms()
 	local cam		= settings.scene_camera_url
 	local near		= camera.get_near_z(cam)
@@ -381,9 +379,6 @@ local function update_camera_uniforms()
 	ssao_blur_options.constants.frustum_terms		= frustum_terms
 	apply_lighting_options.constants.frustum_corner	= frustum_corner
 	apply_lighting_options.constants.frustum_terms	= frustum_terms
-	-- TODO: encapsulate the following using the render_state module
-	dof_coc_options.constants.frustum_terms			= frustum_terms
-	dof_blur_options.constants.frustum_terms		= frustum_terms
 end
 
 function on_message(self, message_id, message)

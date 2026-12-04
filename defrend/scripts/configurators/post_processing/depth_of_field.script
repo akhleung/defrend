@@ -1,5 +1,6 @@
-local settings	= require "defrend.render.settings"
-local uniforms	= require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local dof		= require("defrend.render.post_processors.dof")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("focal_depth", 100)
@@ -30,7 +31,7 @@ local function do_init(self)
 	else
 		settings.dof.coc_visualization = 0.0
 	end
-	uniforms.dof_coc.init()
+	dof.init()
 end
 
 function init(self)
@@ -38,16 +39,14 @@ function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
-local MSG_REFOCUS = hash("refocus")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFOCUS then
+	if message_id == msgs.REFOCUS then
 		local focal_depth = message.focal_depth
 		if focal_depth then
 			self.focal_depth = focal_depth
 		end
 		settings.dof.focal_depth = self.focal_depth
-	elseif message_id == MSG_REFRESH then
+	elseif message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

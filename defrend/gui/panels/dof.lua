@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local dof				= require("defrend.render.post_processors.dof")
 
 return function (self)
 	local uniforms_changed = false
@@ -79,7 +79,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.dof_coc.init()
+		dof.init()
         uniforms_changed = false
 	end
 

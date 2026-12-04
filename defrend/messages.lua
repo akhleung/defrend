@@ -2,6 +2,7 @@ local M = {
 	ENABLE = hash("enable"),
 	DISABLE = hash("disable"),
 	REFRESH = hash("refresh"),
+	REFOCUS = hash("refocus"),
 	UNIFORMS = hash("uniforms"),
 	WINDOW_RESIZED = hash("window_resized"),
 	SET_VIEW_PROJ = hash("set_view_projection"),
