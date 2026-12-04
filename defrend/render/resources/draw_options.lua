@@ -7,7 +7,6 @@ local M = {
 	ssao_options			= {},
 	ssao_blur_options		= {},
 	apply_lighting_options	= {},
-	outline_options			= {},
 	glow_options			= {},
 	bloom_options			= {},
 	gaussian_blur_options	= {},
@@ -37,7 +36,6 @@ function M.init()
 	M.apply_lighting_options.constants	= uniforms.ambient_and_fog.uniforms
 
 	-- post-processors
-	M.outline_options.constants			= uniforms.outline.uniforms
 	M.glow_options.constants			= uniforms.glow.uniforms
 	M.bloom_options.constants			= uniforms.bloom.uniforms
 	M.gaussian_blur_options.constants	= uniforms.gaussian_blur.uniforms

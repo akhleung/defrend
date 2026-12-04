@@ -9,7 +9,6 @@ local M = {
 	ambient_and_fog		= { uniforms = render.constant_buffer() },
 	ssao				= { uniforms = render.constant_buffer() },
 	ssao_blur			= { uniforms = render.constant_buffer() },
-	outline				= { uniforms = render.constant_buffer() },
 	glow				= { uniforms = render.constant_buffer() },
 	bloom				= { uniforms = render.constant_buffer() },
 	box_blur			= { uniforms = render.constant_buffer() },
@@ -85,30 +84,6 @@ function M.ssao.init()
 		fog_params.z = 1
 	end
 	M.ambient_and_fog.uniforms.fog_params = fog_params
-end
-
-local outline = settings.outline
-local outline_params1 = vmath.vector4()
-local outline_params2 = vmath.vector4()
-local outline_params3 = vmath.vector4()
-function M.outline.init()
-	outline_params1.x = outline.depth_threshold
-	outline_params1.y = outline.normal_threshold
-	outline_params1.z = outline.normal_smoothing
-
-	outline_params2.x = outline.max_thickness
-	outline_params2.y = outline.min_thickness
-	outline_params2.z = outline.max_distance
-	outline_params2.w = outline.min_distance
-
-	outline_params3.x = outline.grazing_fresnel_power
-	outline_params3.y = outline.grazing_angle_mask_power
-	outline_params3.z = outline.grazing_angle_modulation_factor
-
-	M.outline.uniforms.params1			= outline_params1
-	M.outline.uniforms.params2			= outline_params2
-	M.outline.uniforms.params3			= outline_params3
-	M.outline.uniforms.outline_color	= outline.outline_color
 end
 
 local glow = settings.glow

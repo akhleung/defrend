@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local outline			= require("defrend.render.post_processors.outline")
 
 return function (self)
 	local uniforms_changed = false
@@ -88,7 +88,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.outline.init()
+		outline.init()
         uniforms_changed = false
 	end
 

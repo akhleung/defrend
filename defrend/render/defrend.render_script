@@ -43,7 +43,6 @@ function init(self)
 	predicates.init()
 	draw_options.init()
 	post_processors.init()
-	blend_transparent.init() -- TODO: move this to its own configurator script
 
 	self.valid = render.get_window_width() > 0 and render.get_window_height() > 0
 
@@ -356,7 +355,6 @@ function update(self)
 	render_gui()
 end
 
-local outline_options	= draw_options.outline_options
 local dof_coc_options	= draw_options.dof_coc_options
 local dof_blur_options	= draw_options.dof_blur_options
 local function update_camera_uniforms()
@@ -375,20 +373,17 @@ local function update_camera_uniforms()
 	render_state.frustum_corner = frustum_corner
 	render_state.frustum_terms	= frustum_terms
 
-	shadow_options.constants.frustum_corner				= frustum_corner
-	geometry_options.constants.frustum_corner			= frustum_corner
-	geometry_options.constants.frustum_terms			= frustum_terms
-	ssao_options.constants.frustum_corner				= frustum_corner
-	ssao_options.constants.frustum_terms				= frustum_terms
-	ssao_blur_options.constants.frustum_terms			= frustum_terms
-	apply_lighting_options.constants.frustum_corner		= frustum_corner
-	apply_lighting_options.constants.frustum_terms		= frustum_terms
-
+	shadow_options.constants.frustum_corner			= frustum_corner
+	geometry_options.constants.frustum_corner		= frustum_corner
+	geometry_options.constants.frustum_terms		= frustum_terms
+	ssao_options.constants.frustum_corner			= frustum_corner
+	ssao_options.constants.frustum_terms			= frustum_terms
+	ssao_blur_options.constants.frustum_terms		= frustum_terms
+	apply_lighting_options.constants.frustum_corner	= frustum_corner
+	apply_lighting_options.constants.frustum_terms	= frustum_terms
 	-- TODO: encapsulate the following using the render_state module
-	outline_options.constants.frustum_corner			= frustum_corner
-	outline_options.constants.frustum_terms				= frustum_terms
-	dof_coc_options.constants.frustum_terms				= frustum_terms
-	dof_blur_options.constants.frustum_terms			= frustum_terms
+	dof_coc_options.constants.frustum_terms			= frustum_terms
+	dof_blur_options.constants.frustum_terms		= frustum_terms
 end
 
 function on_message(self, message_id, message)

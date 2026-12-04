@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local outline	= require("defrend.render.post_processors.outline")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("outline_color", vmath.vector4(0, 0, 0, 0.5))
@@ -30,16 +31,15 @@ local function do_init(self)
 	settings.outline.grazing_fresnel_power				= self.grazing_fresnel_power
 	settings.outline.grazing_angle_mask_power			= self.grazing_angle_mask_power
 	settings.outline.grazing_angle_modulation_factor	= self.grazing_angle_modulation_factor
-	uniforms.outline.init()
+	outline.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end
