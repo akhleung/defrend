@@ -19,9 +19,7 @@ local render_gui
 
 local shadow_options
 local geometry_options
-local directional_light_options
-local point_light_options
-local spot_light_options
+local directional_light_options = {}
 local ssao_options
 local apply_lighting_options
 
@@ -49,14 +47,11 @@ function init(self)
 
 	self.valid = render.get_window_width() > 0 and render.get_window_height() > 0
 
-	geometry_options			= draw_options.geometry_options
-	shadow_options				= draw_options.shadow_options
-	directional_light_options	= draw_options.directional_light_options
-	point_light_options			= draw_options.point_light_options
-	spot_light_options			= draw_options.spot_light_options
-	ssao_options				= draw_options.ssao_options
-	ssao_blur_options			= draw_options.ssao_blur_options
-	apply_lighting_options		= draw_options.apply_lighting_options
+	geometry_options		= draw_options.geometry_options
+	shadow_options			= draw_options.shadow_options
+	ssao_options			= draw_options.ssao_options
+	ssao_blur_options		= draw_options.ssao_blur_options
+	apply_lighting_options	= draw_options.apply_lighting_options
 
 	g_buffer = render_targets.get_g_buffer()
 
@@ -383,10 +378,6 @@ local function update_camera_uniforms()
 	shadow_options.constants.frustum_corner				= frustum_corner
 	geometry_options.constants.frustum_corner			= frustum_corner
 	geometry_options.constants.frustum_terms			= frustum_terms
-	point_light_options.constants.frustum_corner		= frustum_corner
-	point_light_options.constants.frustum_terms			= frustum_terms
-	spot_light_options.constants.frustum_corner			= frustum_corner
-	spot_light_options.constants.frustum_terms			= frustum_terms
 	ssao_options.constants.frustum_corner				= frustum_corner
 	ssao_options.constants.frustum_terms				= frustum_terms
 	ssao_blur_options.constants.frustum_terms			= frustum_terms
