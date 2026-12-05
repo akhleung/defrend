@@ -1,5 +1,5 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local bloom		= require("defrend.render.post_processors.bloom")
 
 go.property("enabled", false)
 go.property("threshold", 0.9)
@@ -13,7 +13,7 @@ local function do_init(self)
 	settings.bloom.radius		= self.radius
 	settings.bloom.separation	= self.separation
 	settings.bloom.strength		= self.strength
-	uniforms.bloom.init()
+	bloom.init()
 end
 
 function init(self)

@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local bloom				= require("defrend.render.post_processors.bloom")
 
 return function (self)
 	local uniforms_changed = false
@@ -36,7 +36,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.bloom.init()
+		bloom.init()
         uniforms_changed = false
 	end
 

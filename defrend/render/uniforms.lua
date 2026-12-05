@@ -9,7 +9,6 @@ local M = {
 	ambient_and_fog		= { uniforms = render.constant_buffer() },
 	ssao				= { uniforms = render.constant_buffer() },
 	ssao_blur			= { uniforms = render.constant_buffer() },
-	bloom				= { uniforms = render.constant_buffer() },
 	box_blur			= { uniforms = render.constant_buffer() },
 	gaussian_blur		= { uniforms = render.constant_buffer() },
 	dilate				= { uniforms = render.constant_buffer() },
@@ -80,16 +79,6 @@ function M.ssao.init()
 		fog_params.z = 1
 	end
 	M.ambient_and_fog.uniforms.fog_params = fog_params
-end
-
-local bloom = settings.bloom
-local bloom_params = vmath.vector4()
-function M.bloom.init()
-	bloom_params.x = bloom.threshold
-	bloom_params.y = bloom.radius
-	bloom_params.z = bloom.separation
-	bloom_params.w = bloom.strength
-	M.bloom.uniforms.params = bloom_params
 end
 
 local box_blur = settings.box_blur
