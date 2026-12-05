@@ -11,16 +11,11 @@ local blur_options = {}
 
 function M.init()
 	---@class DoF_CoC_Constants
-	---@field focal_depth number
-	---@field blur_start number
-	---@field blur_full number
+	---@field params vector4
 	coc_options.constants = render.constant_buffer() --[[@as DoF_CoC_Constants]]
 
 	---@class DoF_Blur_Constants
-	---@field blur_samples number
-	---@field blur_radius number
-	---@field coc_threshold number
-	---@field coc_visualization number
+	---@field params vector4
 	blur_options.constants = render.constant_buffer() --[[@as DoF_Blur_Constants]]
 
 	g_buffer = render_targets.get_g_buffer()

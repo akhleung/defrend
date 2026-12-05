@@ -11,19 +11,9 @@ local g_buffer
 function M.init()
 	---@class Outline_Constants
 	---@field outline_color vector4
-	-- outline detection
-	---@field depth_threshold number
-	---@field normal_threshold number
-	---@field normal_smoothing number
-	-- thickness
-	---@field min_thickness number
-	---@field max_thickness number
-	---@field min_distance number
-	---@field max_distance number
-	-- grazing prevention
-	---@field grazing_fresnel_power number
-	---@field grazing_angle_mask_power number
-	---@field grazing_angle_modulation_factor number
+	---@field params1 vector4 -- outline detection
+	---@field params2 vector4 -- thickness
+	---@field params3 vector4 -- grazing prevention
 	options.constants = render.constant_buffer() --[[@as Outline_Constants]]
 
 	g_buffer = render_targets.get_g_buffer()

@@ -8,10 +8,7 @@ local options = {}
 
 function M.init()
 	---@class Bloom_Constants
-	---@field threshold number
-	---@field radius number
-	---@field separation number
-	---@field strength number
+	---@field params vector4
     options.constants = render.constant_buffer() --[[@as Bloom_Constants]]
 
     local bloom_params = vmath.vector4()

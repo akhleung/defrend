@@ -7,8 +7,7 @@ local options = {}
 
 function M.init()
 	---@class Dual_Kawase_Blur_Constants
-	---@field separation number
-	---@field bloom number
+	---@field params vector4
 	options.constants = render.constant_buffer() --[[@as Dual_Kawase_Blur_Constants]]
 
 	local kawase_params = vmath.vector4()

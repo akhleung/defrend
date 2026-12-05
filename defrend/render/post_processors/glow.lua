@@ -10,8 +10,7 @@ local g_buffer
 
 function M.init()
 	---@class Glow_Constants
-	---@field separation number
-	---@field bloom number
+	---@field params vector4
 	options.constants = render.constant_buffer() --[[@as Glow_Constants]]
 
 	g_buffer = render_targets.get_g_buffer()
