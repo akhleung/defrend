@@ -1,3 +1,4 @@
+local settings	= require("defrend.render.settings")
 local msgs		= require("defrend.messages")
 local lights	= require("defrend.render.lights")
 local viz		= require("defrend.render.visualizations")
@@ -30,8 +31,15 @@ go.property("hash_factor", 7879)
 go.property("hash_scale", 3)
 go.property("soft_penumbras", true)
 
+local NDC_MIN_Z = 0
+
 ---@param self Directional_Light
 function init(self)
+	-- minimum NDC depth is -1 in OpenGL, 0 for everything else
+	if settings.adapter_info.family == "opengl" or settings.adapter_info.family == "opengles" then
+		NDC_MIN_Z = -1
+	end
+
 	self.url = msg.url(".")
 	self.id = self.url.path
 	self.init = do_init
@@ -237,13 +245,13 @@ end
 -- the center of the camera frustum. Also return the camera frustum's vertices in world space, as well as the center
 -- of the camera frustum in world space.
 local NDC_CORNERS = {
-	vmath.vector4(-1, -1, -1, 1),
+	vmath.vector4(-1, -1, NDC_MIN_Z, 1),
 	vmath.vector4(-1, -1, 1, 1),
-	vmath.vector4(-1, 1, -1, 1),
+	vmath.vector4(-1, 1, NDC_MIN_Z, 1),
 	vmath.vector4(-1, 1, 1, 1),
-	vmath.vector4(1, -1, -1, 1),
+	vmath.vector4(1, -1, NDC_MIN_Z, 1),
 	vmath.vector4(1, -1, 1, 1),
-	vmath.vector4(1, 1, -1, 1),
+	vmath.vector4(1, 1, NDC_MIN_Z, 1),
 	vmath.vector4(1, 1, 1, 1),
 }
 -- WARNING: this is essentially a static variable that we reuse in order to avoid reallocating an array of vectors
