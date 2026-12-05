@@ -9,9 +9,6 @@ local M = {
 	ambient_and_fog		= { uniforms = render.constant_buffer() },
 	ssao				= { uniforms = render.constant_buffer() },
 	ssao_blur			= { uniforms = render.constant_buffer() },
-	gaussian_blur		= { uniforms = render.constant_buffer() },
-	dilate				= { uniforms = render.constant_buffer() },
-	kuwahara_blur		= { uniforms = render.constant_buffer() },
 }
 
 local light = settings.ambient_and_fog
@@ -77,23 +74,6 @@ function M.ssao.init()
 		fog_params.z = 1
 	end
 	M.ambient_and_fog.uniforms.fog_params = fog_params
-end
-
-local dilate = settings.dilate
-local dilate_params = vmath.vector4()
-function M.dilate.init()
-	dilate_params.x = dilate.min_threshold
-	dilate_params.y = dilate.max_threshold
-	dilate_params.z = dilate.radius
-	dilate_params.w = dilate.separation
-	M.dilate.uniforms.params = dilate_params
-end
-
-local kuwahara_blur = settings.kuwahara_blur
-local kuwahara_blur_params = vmath.vector4()
-function M.kuwahara_blur.init()
-	kuwahara_blur_params.x = kuwahara_blur.samples
-	M.kuwahara_blur.uniforms.params = kuwahara_blur_params
 end
 
 return M

@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local kuwahara	= require("defrend.render.post_processors.kuwahara_blur")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("samples", 1)
@@ -7,16 +8,15 @@ go.property("samples", 1)
 local function do_init(self)
 	settings.kuwahara_blur.enabled = self.enabled
 	settings.kuwahara_blur.samples = self.samples
-	uniforms.kuwahara_blur.init()
+	kuwahara.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local dilate	= require("defrend.render.post_processors.dilate")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("min_threshold", 0.1)
@@ -13,16 +14,15 @@ local function do_init(self)
 	settings.dilate.max_threshold	= self.max_threshold
 	settings.dilate.radius			= self.radius
 	settings.dilate.separation		= self.separation
-	uniforms.dilate.init()
+	dilate.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

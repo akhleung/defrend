@@ -1,5 +1,6 @@
-local settings = require("defrend.render.settings")
-local uniforms = require("defrend.render.uniforms")
+local settings			= require("defrend.render.settings")
+local post_processors	= require("defrend.render.post_processors")
+local dilate			= require("defrend.render.post_processors.dilate")
 
 return function (self)
 	local uniforms_changed = false
@@ -7,6 +8,7 @@ return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.dilate.enabled)
 	if changed then
 		settings.dilate.enabled = checked
+		post_processors.regenerate_active_list()
 	end
 
 	local changed, value = imgui.input_float("Min threshold", settings.dilate.min_threshold, 0.05, 0.1)
@@ -34,7 +36,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.dilate.init()
+		dilate.init()
         uniforms_changed = false
 	end
 

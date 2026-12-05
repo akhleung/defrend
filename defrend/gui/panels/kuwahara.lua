@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local kuwahara_blur		= require("defrend.render.post_processors.kuwahara_blur")
 
 return function (self)
 	local uniforms_changed = false
@@ -18,7 +18,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.kuwahara_blur.init()
+		kuwahara_blur.init()
         uniforms_changed = false
 	end
 
