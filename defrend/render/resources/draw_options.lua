@@ -7,7 +7,6 @@ local M = {
 	ssao_options			= {},
 	ssao_blur_options		= {},
 	apply_lighting_options	= {},
-	gaussian_blur_options	= {},
 	dilate_options			= {},
 	kuwahara_blur_options	= {},
 	fxaa_options			= {},
@@ -31,7 +30,6 @@ function M.init()
 	M.apply_lighting_options.constants	= uniforms.ambient_and_fog.uniforms
 
 	-- post-processors
-	M.gaussian_blur_options.constants	= uniforms.gaussian_blur.uniforms
 	M.dilate_options.constants			= uniforms.dilate.uniforms
 	M.kuwahara_blur_options.constants	= uniforms.kuwahara_blur.uniforms
 	M.fxaa_options.constants			= uniforms.fxaa.uniforms

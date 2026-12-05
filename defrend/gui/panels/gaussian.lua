@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local gaussian_blur		= require("defrend.render.post_processors.gaussian_blur")
 
 return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.gaussian_blur.enabled)
@@ -21,7 +21,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.gaussian_blur.init()
+		gaussian_blur.init()
         uniforms_changed = false
 	end
 

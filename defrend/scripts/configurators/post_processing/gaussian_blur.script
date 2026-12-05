@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local gaussian	= require("defrend.render.post_processors.gaussian_blur")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("downsamples", 0)
@@ -9,16 +10,15 @@ local function do_init(self)
 	settings.gaussian_blur.enabled = self.enabled
 	settings.gaussian_blur.downsamples = vmath.clamp(self.downsamples, 0, 3)
 	settings.gaussian_blur.separation = self.separation
-	uniforms.gaussian_blur.init()
+	gaussian.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

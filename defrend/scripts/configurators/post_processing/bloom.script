@@ -1,5 +1,6 @@
 local settings	= require("defrend.render.settings")
 local bloom		= require("defrend.render.post_processors.bloom")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("threshold", 0.9)
@@ -20,9 +21,8 @@ function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end
