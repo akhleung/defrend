@@ -2,13 +2,24 @@ local render_targets	= require("defrend.render.resources.render_targets")
 local predicates		= require("defrend.render.resources.predicates")
 local dual_kawase_blur	= require("defrend.render.post_processors.dual_kawase_blur")
 local settings			= require("defrend.render.settings").glow
-local draw_options		= require("defrend.render.resources.draw_options").glow_options
 
 local M = {}
 
+local options = {}
 local g_buffer
+
 function M.init()
+	---@class Glow_Constants
+	---@field separation number
+	---@field bloom number
+	options.constants = render.constant_buffer() --[[@as Glow_Constants]]
+
 	g_buffer = render_targets.get_g_buffer()
+
+	local glow_params = vmath.vector4()
+	glow_params.x = settings.separation
+	glow_params.y = settings.bloom
+	options.constants.params = glow_params
 end
 
 function M.update()
@@ -22,7 +33,7 @@ function M.update()
 	render.disable_texture("input_sampler")
 	-- blur the emissive texture
 	render_targets.ping_pong() -- swap glow texture to source and then blur it into target
-	dual_kawase_blur.update(settings, draw_options)
+	dual_kawase_blur.update(settings, options)
 	-- swap the main render back into source
 	render_targets.ping_pong_spare()
 	-- swap source (main render) and target (blurred glow texture)

@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings")
+local kawase	= require("defrend.render.post_processors.dual_kawase_blur")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("iterations", 1)
@@ -7,20 +8,19 @@ go.property("separation", 1.0)
 go.property("bloom", 1.0)
 
 local function do_init(self)
-	settings.dual_kawase_blur.enabled = self.enabled
-	settings.dual_kawase_blur.iterations = self.iterations
-	settings.dual_kawase_blur.separation = self.separation
-	settings.dual_kawase_blur.bloom = self.bloom
-	uniforms.dual_kawase_blur.init()
+	settings.dual_kawase_blur.enabled		= self.enabled
+	settings.dual_kawase_blur.iterations	= vmath.clamp(self.iterations, 1, 3)
+	settings.dual_kawase_blur.separation	= vmath.clamp(self.separation, 0, 5)
+	settings.dual_kawase_blur.bloom			= vmath.clamp(self.bloom, 1, 5)
+	kawase.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

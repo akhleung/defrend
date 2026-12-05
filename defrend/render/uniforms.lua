@@ -9,11 +9,9 @@ local M = {
 	ambient_and_fog		= { uniforms = render.constant_buffer() },
 	ssao				= { uniforms = render.constant_buffer() },
 	ssao_blur			= { uniforms = render.constant_buffer() },
-	glow				= { uniforms = render.constant_buffer() },
 	bloom				= { uniforms = render.constant_buffer() },
 	box_blur			= { uniforms = render.constant_buffer() },
 	gaussian_blur		= { uniforms = render.constant_buffer() },
-	dual_kawase_blur	= { uniforms = render.constant_buffer() },
 	dilate				= { uniforms = render.constant_buffer() },
 	kuwahara_blur		= { uniforms = render.constant_buffer() },
 	fxaa				= { uniforms = render.constant_buffer() },
@@ -84,14 +82,6 @@ function M.ssao.init()
 	M.ambient_and_fog.uniforms.fog_params = fog_params
 end
 
-local glow = settings.glow
-local glow_params = vmath.vector4()
-function M.glow.init()
-	glow_params.x = glow.separation
-	glow_params.y = glow.bloom
-	M.glow.uniforms.params = glow_params
-end
-
 local bloom = settings.bloom
 local bloom_params = vmath.vector4()
 function M.bloom.init()
@@ -115,14 +105,6 @@ local gaussian_params = vmath.vector4()
 function M.gaussian_blur.init()
 	gaussian_params.x = gaussian.separation
 	M.gaussian_blur.uniforms.params = gaussian_params
-end
-
-local kawase = settings.dual_kawase_blur
-local kawase_params = vmath.vector4()
-function M.dual_kawase_blur.init()
-	kawase_params.x = kawase.separation
-	kawase_params.y = kawase.bloom
-	M.dual_kawase_blur.uniforms.params = kawase_params
 end
 
 local dilate = settings.dilate

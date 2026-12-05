@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
-local uniforms			= require("defrend.render.uniforms")
 local post_processors	= require("defrend.render.post_processors")
+local kawase			= require("defrend.render.post_processors.dual_kawase_blur")
 
 return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.dual_kawase_blur.enabled)
@@ -27,7 +27,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.dual_kawase_blur.init()
+		kawase.init()
         uniforms_changed = false
 	end
 

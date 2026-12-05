@@ -1,25 +1,33 @@
 local render_targets	= require("defrend.render.resources.render_targets")
 local predicates		= require("defrend.render.resources.predicates")
 local settings			= require("defrend.render.settings").dual_kawase_blur
-local draw_options		= require("defrend.render.resources.draw_options").dual_kawase_options
 local M = {}
 
+local options = {}
+
 function M.init()
+	---@class Dual_Kawase_Blur_Constants
+	---@field separation number
+	---@field bloom number
+	options.constants = render.constant_buffer() --[[@as Dual_Kawase_Blur_Constants]]
+
+	local kawase_params = vmath.vector4()
+	kawase_params.x = settings.separation
+	kawase_params.y = settings.bloom
+	options.constants.params = kawase_params
 end
 
--- TODO: Don't create closures every frame (this will require the draw options to be passed in some other way).
---       Maybe LuaJIT is already optimizing away these closures though.
 function M.update(settings_override, draw_options_override)
-	local settings = settings_override or settings
-	local draw_options = draw_options_override or draw_options
-	local iterations = settings.iterations
+	local settings		= settings_override or settings
+	local options		= draw_options_override or options
+	local iterations	= settings.iterations
 	-- downsample
 	render.enable_material("kawase_downsample_material")
 	for _ = 1, iterations do
 		render_targets.downsample_source_with(function (source, target)
 			render.set_render_target(target)
 			render.enable_texture("color_sampler", source, render_targets.POST_COLOR)
-			render.draw(predicates.screen, draw_options)
+			render.draw(predicates.screen, options)
 			render.disable_texture("color_sampler")
 		end)
 	end
@@ -30,7 +38,7 @@ function M.update(settings_override, draw_options_override)
 		render_targets.upsample_target_with(function (source, target)
 			render.set_render_target(target)
 			render.enable_texture("color_sampler", source, render_targets.POST_COLOR)
-			render.draw(predicates.screen, draw_options)
+			render.draw(predicates.screen, options)
 			render.disable_texture("color_sampler")
 		end)
 	end
