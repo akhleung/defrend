@@ -12,7 +12,6 @@ local M = {
 	gaussian_blur		= { uniforms = render.constant_buffer() },
 	dilate				= { uniforms = render.constant_buffer() },
 	kuwahara_blur		= { uniforms = render.constant_buffer() },
-	fxaa				= { uniforms = render.constant_buffer() },
 }
 
 local light = settings.ambient_and_fog
@@ -95,13 +94,6 @@ local kuwahara_blur_params = vmath.vector4()
 function M.kuwahara_blur.init()
 	kuwahara_blur_params.x = kuwahara_blur.samples
 	M.kuwahara_blur.uniforms.params = kuwahara_blur_params
-end
-
-local fxaa = settings.fxaa
-local fxaa_params = vmath.vector4()
-function M.fxaa.init()
-	fxaa_params.x = fxaa.iterations
-	M.fxaa.uniforms.params = fxaa_params
 end
 
 return M
