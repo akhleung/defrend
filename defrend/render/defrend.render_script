@@ -31,8 +31,6 @@ local gui_camera
 local DIRECTIONAL_LIGHTS = lights.directional_lights
 local POINT_LIGHTS = lights.point_lights
 local SPOT_LIGHTS = lights.spot_lights
-local shadow_map_materials
-local cubemap_materials
 
 function init(self)
 	settings.resolution_x = render.get_window_width()
@@ -67,51 +65,6 @@ function init(self)
 		view = identity,
 		proj = gui_proj,
 		viewproj = gui_proj * identity,
-	}
-
-	shadow_map_materials = {
-		{
-			name = "model_shadow_map_material",
-			predicate = predicates.model,
-			flag = "models_enabled",
-		},
-		{
-			name = "model_transparent_shadow_map_material",
-			predicate = predicates.model_transparent,
-			flag = "models_enabled",
-		},
-		{
-			name = "billboard_shadow_map_material",
-			predicate = predicates.billboard,
-			flag = "billboards_enabled",
-		},
-		{
-			name = "sprite_shadow_map_material",
-			predicate = predicates.sprite,
-			flag = "sprites_enabled"
-		},
-	}
-	cubemap_materials = {
-		{
-			name = "model_cubemap_material",
-			predicate = predicates.model,
-			flag = "models_enabled",
-		},
-		{
-			name = "model_transparent_cubemap_material",
-			predicate = predicates.model_transparent,
-			flag = "models_enabled",
-		},
-		{
-			name = "billboard_cubemap_material",
-			predicate = predicates.billboard,
-			flag = "billboards_enabled",
-		},
-		{
-			name = "sprite_cubemap_material",
-			predicate = predicates.sprite,
-			flag = "sprites_enabled"
-		},
 	}
 end
 
@@ -393,12 +346,37 @@ function on_message(self, message_id, message)
 	end
 end
 
-local function draw_shadow_casters(materials)
-	for _, mtl in ipairs(materials) do
-		if settings.geometry[mtl.flag] then
-			render.enable_material(mtl.name)
-			render.draw(mtl.predicate, shadow_options)
-		end
+local function draw_shadow_maps()
+	if settings.geometry.models_enabled then
+		render.enable_material("model_shadow_map_material")
+		render.draw(predicates.model, shadow_options)
+		render.enable_material("model_transparent_shadow_map_material")
+		render.draw(predicates.model_transparent, shadow_options)
+	end
+	if settings.geometry.billboards_enabled then
+		render.enable_material("billboard_shadow_map_material")
+		render.draw(predicates.billboard, shadow_options)
+	end
+	if settings.geometry.sprites_enabled then
+		render.enable_material("sprite_shadow_map_material")
+		render.draw(predicates.sprite, shadow_options)
+	end
+end
+
+local function draw_cubemaps()
+	if settings.geometry.models_enabled then
+		render.enable_material("model_cubemap_material")
+		render.draw(predicates.model, shadow_options)
+		render.enable_material("model_transparent_cubemap_material")
+		render.draw(predicates.model_transparent, shadow_options)
+	end
+	if settings.geometry.billboards_enabled then
+		render.enable_material("billboard_cubemap_material")
+		render.draw(predicates.billboard, shadow_options)
+	end
+	if settings.geometry.sprites_enabled then
+		render.enable_material("sprite_cubemap_material")
+		render.draw(predicates.sprite, shadow_options)
 	end
 end
 
@@ -423,7 +401,7 @@ render_directional_shadows = function ()
 			local y_offset = partition.y * atlas_resolution
 			render.set_viewport(x_offset, y_offset, map_resolution, map_resolution)
 			shadow_options.frustum = mtx_frustums[i]
-			draw_shadow_casters(shadow_map_materials)
+			draw_shadow_maps()
 		end
 	end
 end
@@ -455,7 +433,7 @@ render_point_light_shadows = function ()
 				render.set_view(mtx_views[face_index])
 				render.set_projection(mtx_proj)
 				shadow_options.frustum = mtx_proj * mtx_views[face_index]
-				draw_shadow_casters(cubemap_materials)
+				draw_cubemaps()
 			end
 		end
 	end
@@ -470,7 +448,7 @@ render_spot_light_shadows = function ()
 			render.set_projection(light.mtx_proj)
 			render.set_viewport(0, 0, light.shadow_map_resolution, light.shadow_map_resolution)
 			shadow_options.frustum = light.mtx_light
-			draw_shadow_casters(shadow_map_materials)
+			draw_shadow_maps()
 		end
 	end
 end
