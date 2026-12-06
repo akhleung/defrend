@@ -1,47 +1,87 @@
 script: "/defrend/render/defrend.render_script"
 render_resources {
-  name: "model_material"
-  path: "/defrend/materials/geometry/model/model.material"
-}
-render_resources {
-  name: "sprite_material"
-  path: "/defrend/materials/geometry/billboard/sprite.material"
-}
-render_resources {
-  name: "billboard_material"
-  path: "/defrend/materials/geometry/billboard/billboard.material"
-}
-render_resources {
-  name: "decal_material"
-  path: "/defrend/materials/geometry/decal/decal.material"
-}
-render_resources {
   name: "model_shadow_map_material"
   path: "/defrend/materials/geometry/model/shadow/model_shadow_map.material"
 }
 render_resources {
-  name: "point_light_material"
-  path: "/defrend/materials/geometry/light_volume/point_light.material"
+  name: "model_cubemap_material"
+  path: "/defrend/materials/geometry/model/shadow/model_cubemap.material"
 }
 render_resources {
-  name: "spot_light_material"
-  path: "/defrend/materials/geometry/light_volume/spot_light.material"
+  name: "model_transparent_shadow_map_material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_shadow_map.material"
 }
 render_resources {
-  name: "apply_lighting_material"
-  path: "/defrend/materials/screen/lighting/apply_lighting.material"
+  name: "model_transparent_cubemap_material"
+  path: "/defrend/materials/geometry/model/shadow/model_transparent_cubemap.material"
+}
+render_resources {
+  name: "billboard_shadow_map_material"
+  path: "/defrend/materials/geometry/billboard/shadow/billboard_shadow_map.material"
+}
+render_resources {
+  name: "billboard_cubemap_material"
+  path: "/defrend/materials/geometry/billboard/shadow/billboard_cubemap.material"
+}
+render_resources {
+  name: "sprite_shadow_map_material"
+  path: "/defrend/materials/geometry/billboard/shadow/sprite_shadow_map.material"
+}
+render_resources {
+  name: "sprite_cubemap_material"
+  path: "/defrend/materials/geometry/billboard/shadow/sprite_cubemap.material"
+}
+render_resources {
+  name: "directional_light_with_shadows_material"
+  path: "/defrend/materials/screen/lighting/directional_light_with_shadows.material"
 }
 render_resources {
   name: "ssao_material"
   path: "/defrend/materials/screen/ssao/ssao.material"
 }
 render_resources {
-  name: "kuwahara_blur_material"
-  path: "/defrend/materials/screen/blur/kuwahara.material"
+  name: "ssao_blur_material"
+  path: "/defrend/materials/screen/ssao/edge_aware_blur/box_blur.material"
 }
 render_resources {
-  name: "fxaa_material"
-  path: "/defrend/materials/screen/fxaa/fxaa.material"
+  name: "ssao_blur_depth_only_material"
+  path: "/defrend/materials/screen/ssao/edge_aware_blur/box_blur_depth_only.material"
+}
+render_resources {
+  name: "apply_lighting_material"
+  path: "/defrend/materials/screen/lighting/apply_lighting.material"
+}
+render_resources {
+  name: "depth_normal_copy_material"
+  path: "/defrend/materials/screen/depth_normal_copy/depth_normal_copy.material"
+}
+render_resources {
+  name: "copy_material"
+  path: "/defrend/materials/screen/copy/copy.material"
+}
+render_resources {
+  name: "copy_rgb_material"
+  path: "/defrend/materials/screen/visualizations/copy_rgb.material"
+}
+render_resources {
+  name: "copy_r_material"
+  path: "/defrend/materials/screen/visualizations/copy_r.material"
+}
+render_resources {
+  name: "copy_a_material"
+  path: "/defrend/materials/screen/visualizations/copy_a.material"
+}
+render_resources {
+  name: "cubemap_r_material"
+  path: "/defrend/materials/screen/visualizations/cubemap_r.material"
+}
+render_resources {
+  name: "glow_color_material"
+  path: "/defrend/materials/screen/glow/glow_color.material"
+}
+render_resources {
+  name: "kuwahara_blur_material"
+  path: "/defrend/materials/screen/blur/kuwahara.material"
 }
 render_resources {
   name: "dilate_material"
@@ -56,24 +96,8 @@ render_resources {
   path: "/defrend/materials/screen/outline/outline.material"
 }
 render_resources {
-  name: "glow_color_material"
-  path: "/defrend/materials/screen/glow/glow_color.material"
-}
-render_resources {
   name: "gaussian_blur_material"
   path: "/defrend/materials/screen/gaussian_blur/gaussian_blur.material"
-}
-render_resources {
-  name: "skybox_material"
-  path: "/defrend/materials/geometry/skybox/skybox.material"
-}
-render_resources {
-  name: "depth_normal_copy_material"
-  path: "/defrend/materials/screen/depth_normal_copy/depth_normal_copy.material"
-}
-render_resources {
-  name: "copy_material"
-  path: "/defrend/materials/screen/copy/copy.material"
 }
 render_resources {
   name: "kawase_downsample_material"
@@ -82,34 +106,6 @@ render_resources {
 render_resources {
   name: "kawase_upsample_material"
   path: "/defrend/materials/screen/dual_kawase_blur/kawase_upsample.material"
-}
-render_resources {
-  name: "copy_a_material"
-  path: "/defrend/materials/screen/visualizations/copy_a.material"
-}
-render_resources {
-  name: "copy_rgb_material"
-  path: "/defrend/materials/screen/visualizations/copy_rgb.material"
-}
-render_resources {
-  name: "copy_r_material"
-  path: "/defrend/materials/screen/visualizations/copy_r.material"
-}
-render_resources {
-  name: "billboard_shadow_map_material"
-  path: "/defrend/materials/geometry/billboard/shadow/billboard_shadow_map.material"
-}
-render_resources {
-  name: "ssao_blur_material"
-  path: "/defrend/materials/screen/ssao/edge_aware_blur/box_blur.material"
-}
-render_resources {
-  name: "ssao_blur_depth_only_material"
-  path: "/defrend/materials/screen/ssao/edge_aware_blur/box_blur_depth_only.material"
-}
-render_resources {
-  name: "point_light_with_shadows_material"
-  path: "/defrend/materials/geometry/light_volume/point_light_with_shadows.material"
 }
 render_resources {
   name: "dof_pack_coc_material"
@@ -124,54 +120,14 @@ render_resources {
   path: "/defrend/materials/screen/dof/dof_resolve.material"
 }
 render_resources {
-  name: "spot_light_with_shadows_material"
-  path: "/defrend/materials/geometry/light_volume/spot_light_with_shadows.material"
-}
-render_resources {
-  name: "model_cubemap_material"
-  path: "/defrend/materials/geometry/model/shadow/model_cubemap.material"
-}
-render_resources {
-  name: "billboard_cubemap_material"
-  path: "/defrend/materials/geometry/billboard/shadow/billboard_cubemap.material"
-}
-render_resources {
-  name: "directional_light_with_shadows_material"
-  path: "/defrend/materials/screen/lighting/directional_light_with_shadows.material"
-}
-render_resources {
-  name: "model_shadowless_material"
-  path: "/defrend/materials/geometry/model/model_shadowless.material"
-}
-render_resources {
-  name: "cubemap_r_material"
-  path: "/defrend/materials/screen/visualizations/cubemap_r.material"
+  name: "blend_transparent_material"
+  path: "/defrend/materials/screen/blend_transparent/blend_transparent.material"
 }
 render_resources {
   name: "color_correction_material"
   path: "/defrend/materials/screen/color_correction/color_correction.material"
 }
 render_resources {
-  name: "sprite_shadow_map_material"
-  path: "/defrend/materials/geometry/billboard/shadow/sprite_shadow_map.material"
-}
-render_resources {
-  name: "sprite_cubemap_material"
-  path: "/defrend/materials/geometry/billboard/shadow/sprite_cubemap.material"
-}
-render_resources {
-  name: "model_transparent_shadow_map_material"
-  path: "/defrend/materials/geometry/model/shadow/model_transparent_shadow_map.material"
-}
-render_resources {
-  name: "model_transparent_cubemap_material"
-  path: "/defrend/materials/geometry/model/shadow/model_transparent_cubemap.material"
-}
-render_resources {
-  name: "model_transparent_shadowless_material"
-  path: "/defrend/materials/geometry/model/model_transparent_shadowless.material"
-}
-render_resources {
-  name: "blend_transparent_material"
-  path: "/defrend/materials/screen/blend_transparent/blend_transparent.material"
+  name: "fxaa_material"
+  path: "/defrend/materials/screen/fxaa/fxaa.material"
 }
