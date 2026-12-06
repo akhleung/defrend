@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local dilate	= require("defrend.render.post_processors.dilate")
+local dilate	= require("defrend.render.screen.dilate")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", false)

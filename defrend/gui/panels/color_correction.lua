@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings").color_correction
-local color		= require("defrend.render.post_processors.color_correction")
+local color		= require("defrend.render.screen.color_correction")
 
 local MODES = {
 	"Linear",

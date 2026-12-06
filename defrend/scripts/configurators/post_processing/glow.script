@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local glow		= require("defrend.render.post_processors.glow")
+local glow		= require("defrend.render.screen.glow")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", true)

@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local fxaa		= require("defrend.render.post_processors.fxaa")
+local fxaa		= require("defrend.render.screen.fxaa")
 local msgs		= require("defrend.messages")
 go.property("enabled", true)
 go.property("iterations", 12)

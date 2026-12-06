@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
 local post_processors	= require("defrend.render.post_processors")
-local dof				= require("defrend.render.post_processors.dof")
+local dof				= require("defrend.render.screen.dof")
 
 return function (self)
 	local uniforms_changed = false

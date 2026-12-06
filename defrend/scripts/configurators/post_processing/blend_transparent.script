@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings").blend_transparent
-local blend		= require("defrend.render.post_processors.blend_transparent")
+local blend		= require("defrend.render.screen.blend_transparent")
 
 go.property("enabled", true)
 

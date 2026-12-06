@@ -1,13 +1,13 @@
 local settings          = require("defrend.render.settings")
 local render_targets	= require("defrend.render.resources.render_targets")
 
-local outline			= require("defrend.render.post_processors.outline")
-local glow				= require("defrend.render.post_processors.glow")
-local bloom				= require("defrend.render.post_processors.bloom")
-local kuwahara_blur		= require("defrend.render.post_processors.kuwahara_blur")
-local gaussian_blur		= require("defrend.render.post_processors.gaussian_blur")
-local dual_kawase_blur	= require("defrend.render.post_processors.dual_kawase_blur")
-local dof				= require("defrend.render.post_processors.dof")
+local outline			= require("defrend.render.screen.outline")
+local glow				= require("defrend.render.screen.glow")
+local bloom				= require("defrend.render.screen.bloom")
+local kuwahara_blur		= require("defrend.render.screen.kuwahara_blur")
+local gaussian_blur		= require("defrend.render.screen.gaussian_blur")
+local dual_kawase_blur	= require("defrend.render.screen.dual_kawase_blur")
+local dof				= require("defrend.render.screen.dof")
 
 local M = {}
 

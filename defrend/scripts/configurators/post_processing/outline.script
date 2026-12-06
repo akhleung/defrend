@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local outline	= require("defrend.render.post_processors.outline")
+local outline	= require("defrend.render.screen.outline")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", false)

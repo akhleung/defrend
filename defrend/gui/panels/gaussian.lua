@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
 local post_processors	= require("defrend.render.post_processors")
-local gaussian_blur		= require("defrend.render.post_processors.gaussian_blur")
+local gaussian_blur		= require("defrend.render.screen.gaussian_blur")
 
 return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.gaussian_blur.enabled)

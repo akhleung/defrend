@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local kawase	= require("defrend.render.post_processors.dual_kawase_blur")
+local kawase	= require("defrend.render.screen.dual_kawase_blur")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", false)

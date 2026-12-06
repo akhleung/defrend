@@ -11,11 +11,12 @@ local M = {
 		decals_enabled = true,
 		skybox_enabled = true,
 	},
-	ambient_and_fog = {
+	apply_lighting = {
 		fog_near = 800,
 		fog_far = 1001,
 		fog_color = vmath.vector4(0),
 		ambient_color = vmath.vector4(0.75, 0.75, 0.75, 1.0),
+		ssao_occludes_direct_light = false,
 	},
 	directional_light = {
 		enabled = true,
@@ -63,7 +64,7 @@ local M = {
 		radius = 2.0,
 		granularity = 200,
 		hash_factor = 100,
-		occlude_direct_light = false,
+		occlude_direct_light = false, -- TODO: delete
 		blur = true,
 		blur_radius = 4,
 		blur_depth_threshold = 0.2,

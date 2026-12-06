@@ -3,10 +3,6 @@ local uniforms	= require "defrend.render.uniforms"
 local M = {
 	shadow_options			= {},
 	geometry_options		= {},
-	copy_options			= {},
-	ssao_options			= {},
-	ssao_blur_options		= {},
-	apply_lighting_options	= {},
 }
 
 function M.init()
@@ -17,14 +13,6 @@ function M.init()
 	M.shadow_options.frustum_planes		= render.FRUSTUM_PLANES_ALL
 	M.shadow_options.sort_order			= render.SORT_NONE
 	M.shadow_options.constants			= render.constant_buffer()
-
-	M.copy_options.constants			= render.constant_buffer()
-	M.copy_options.constants.params		= vmath.vector4(1, 0, 0, 0) ---@diagnostic disable-line: inject-field
-
-	M.ssao_options.constants			= uniforms.ssao.uniforms
-	M.ssao_blur_options.constants		= uniforms.ssao_blur.uniforms
-
-	M.apply_lighting_options.constants	= uniforms.ambient_and_fog.uniforms
 end
 
 return M

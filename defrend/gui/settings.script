@@ -1,7 +1,7 @@
 local visualize_panel			= require("defrend.gui.panels.visualization")
 local cameras_panel				= require("defrend.gui.panels.cameras")
 local geometry_panel			= require("defrend.gui.panels.geometry")
-local ambient_and_fog_panel		= require("defrend.gui.panels.ambient_and_fog")
+local lighting_panel			= require("defrend.gui.panels.lighting")
 local directional_light_panel	= require("defrend.gui.panels.directional_light")
 local point_light_panel			= require("defrend.gui.panels.point_light")
 local spot_light_panel			= require("defrend.gui.panels.spot_light")
@@ -20,20 +20,20 @@ local fxaa_panel				= require("defrend.gui.panels.fxaa")
 
 local post_processors	= require("defrend.render.post_processors")
 
-local outline			= require("defrend.render.post_processors.outline")
-local glow				= require("defrend.render.post_processors.glow")
-local bloom				= require("defrend.render.post_processors.bloom")
-local kuwahara_blur		= require("defrend.render.post_processors.kuwahara_blur")
-local gaussian_blur		= require("defrend.render.post_processors.gaussian_blur")
-local dual_kawase_blur	= require("defrend.render.post_processors.dual_kawase_blur")
-local dof				= require("defrend.render.post_processors.dof")
+local outline			= require("defrend.render.screen.outline")
+local glow				= require("defrend.render.screen.glow")
+local bloom				= require("defrend.render.screen.bloom")
+local kuwahara_blur		= require("defrend.render.screen.kuwahara_blur")
+local gaussian_blur		= require("defrend.render.screen.gaussian_blur")
+local dual_kawase_blur	= require("defrend.render.screen.dual_kawase_blur")
+local dof				= require("defrend.render.screen.dof")
 
 go.property("enabled", true)
 
 local rendering = {
 	{ name = "Cameras",				draw = cameras_panel },
 	{ name = "Geometry",			draw = geometry_panel },
-	{ name = "Ambient and fog",		draw = ambient_and_fog_panel },
+	{ name = "Lighting",			draw = lighting_panel },
 	{ name = "Directional lights",	draw = directional_light_panel },
 	{ name = "Point lights",		draw = point_light_panel },
 	{ name = "Spot lights",			draw = spot_light_panel },

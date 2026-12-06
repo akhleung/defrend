@@ -1,6 +1,6 @@
 local render_targets	= require("defrend.render.resources.render_targets")
 local predicates		= require("defrend.render.resources.predicates")
-local dual_kawase_blur	= require("defrend.render.post_processors.dual_kawase_blur")
+local dual_kawase_blur	= require("defrend.render.screen.dual_kawase_blur")
 local settings			= require("defrend.render.settings").glow
 
 local M = {}

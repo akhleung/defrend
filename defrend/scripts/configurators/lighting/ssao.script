@@ -1,5 +1,6 @@
-local settings = require "defrend.render.settings"
-local uniforms = require "defrend.render.uniforms"
+local settings	= require("defrend.render.settings").ssao
+local ssao		= require("defrend.render.screen.ssao")
+local msgs		= require("defrend.messages")
 
 go.property("enabled", true)
 go.property("samples", 16)
@@ -20,34 +21,33 @@ go.property("blur_normal_threshold", 0.85)
 go.property("blur_compares_normals", false)
 
 local function do_init(self)
-	settings.ssao.enabled		= self.enabled
-	settings.ssao.downsample	= self.downsample
-	settings.ssao.samples		= self.samples
-	settings.ssao.intensity		= self.intensity
-	settings.ssao.bias_angle	= self.bias_angle
-	settings.ssao.bias_dist		= self.bias_dist
-	settings.ssao.min_distance	= self.min_distance
-	settings.ssao.max_distance	= self.max_distance
-	settings.ssao.attenuation	= self.attenuation
-	settings.ssao.radius		= self.radius
-	settings.ssao.granularity	= self.granularity
-	settings.ssao.hash_factor	= self.hash_factor
-	settings.ssao.occlude_direct_light	= self.occlude_direct_light
-	settings.ssao.blur					= self.blur
-	settings.ssao.blur_radius			= self.blur_radius
-	settings.ssao.blur_depth_threshold	= self.blur_depth_threshold
-	settings.ssao.blur_normal_threshold = self.blur_normal_threshold
-	settings.ssao.blur_compares_normals	= self.blur_compares_normals
-	uniforms.ssao.init()
+	settings.enabled				= self.enabled
+	settings.downsample				= self.downsample
+	settings.samples				= self.samples
+	settings.intensity				= self.intensity
+	settings.bias_angle				= self.bias_angle
+	settings.bias_dist				= self.bias_dist
+	settings.min_distance			= self.min_distance
+	settings.max_distance			= self.max_distance
+	settings.attenuation			= self.attenuation
+	settings.radius					= self.radius
+	settings.granularity			= self.granularity
+	settings.hash_factor			= self.hash_factor
+	settings.occlude_direct_light	= self.occlude_direct_light
+	settings.blur					= self.blur
+	settings.blur_radius			= self.blur_radius
+	settings.blur_depth_threshold	= self.blur_depth_threshold
+	settings.blur_normal_threshold	= self.blur_normal_threshold
+	settings.blur_compares_normals	= self.blur_compares_normals
+	ssao.init()
 end
 
 function init(self)
 	do_init(self)
 end
 
-local MSG_REFRESH = hash("refresh")
 function on_message(self, message_id, message, sender)
-	if message_id == MSG_REFRESH then
+	if message_id == msgs.REFRESH then
 		do_init(self)
 	end
 end

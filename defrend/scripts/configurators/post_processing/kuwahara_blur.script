@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local kuwahara	= require("defrend.render.post_processors.kuwahara_blur")
+local kuwahara	= require("defrend.render.screen.kuwahara_blur")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", false)

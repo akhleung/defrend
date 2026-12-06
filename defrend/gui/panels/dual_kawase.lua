@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
 local post_processors	= require("defrend.render.post_processors")
-local kawase			= require("defrend.render.post_processors.dual_kawase_blur")
+local kawase			= require("defrend.render.screen.dual_kawase_blur")
 
 return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.dual_kawase_blur.enabled)

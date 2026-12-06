@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings")
-local gaussian	= require("defrend.render.post_processors.gaussian_blur")
+local gaussian	= require("defrend.render.screen.gaussian_blur")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", false)

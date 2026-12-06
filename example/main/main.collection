@@ -1457,24 +1457,6 @@ collection_instances {
         type: PROPERTY_TYPE_NUMBER
       }
     }
-    properties {
-      id: "ambient_and_fog"
-      properties {
-        id: "ambient_color"
-        value: "0.7, 0.7, 0.7, 0.7"
-        type: PROPERTY_TYPE_VECTOR4
-      }
-      properties {
-        id: "fog_near"
-        value: "150.0"
-        type: PROPERTY_TYPE_NUMBER
-      }
-      properties {
-        id: "fog_far"
-        value: "200.0"
-        type: PROPERTY_TYPE_NUMBER
-      }
-    }
   }
   instance_properties {
     id: "post_processing"

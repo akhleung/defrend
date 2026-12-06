@@ -16,16 +16,16 @@ uniform lighting_fp {
 	vec4 frustum_corner;
 	vec4 frustum_terms;
 
-	vec4 fog_params;
+	vec4 params;
 	vec4 fog_color;
 	vec4 ambient_color;
 };
 
 layout(location = 0) out vec4 frag_color;
 
-float FOG_NEAR		= fog_params.x;
-float FOG_FAR		= fog_params.y;
-bool OCCLUDE_DIRECT	= bool(fog_params.z);
+float FOG_NEAR		= params.x;
+float FOG_FAR		= params.y;
+bool OCCLUDE_DIRECT	= bool(params.z);
 
 vec3 srgb_to_linear(vec3 color) {
     // Approximation from http://chilliant.blogspot.com/2012/08/srgb-approximations-for-hlsl.html

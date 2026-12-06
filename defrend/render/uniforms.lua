@@ -6,22 +6,9 @@ local M = {
 	directional_light	= { uniforms = render.constant_buffer() },
 	point_light			= { uniforms = render.constant_buffer() },
 	spot_light			= { uniforms = render.constant_buffer() },
-	ambient_and_fog		= { uniforms = render.constant_buffer() },
-	ssao				= { uniforms = render.constant_buffer() },
-	ssao_blur			= { uniforms = render.constant_buffer() },
 }
 
-local light = settings.ambient_and_fog
-local fog_params = vmath.vector4()
 local light_vol_attn = vmath.vector4()
-
-function M.ambient_and_fog.init()
-	fog_params.x = light.fog_near
-	fog_params.y = light.fog_far
-	M.ambient_and_fog.uniforms.fog_params			= fog_params
-	M.ambient_and_fog.uniforms.fog_color			= light.fog_color
-	M.ambient_and_fog.uniforms.ambient_color		= light.ambient_color
-end
 
 local point_light = settings.point_light
 function M.point_light.init()
@@ -42,38 +29,6 @@ function M.spot_light.init()
 
 	M.geometry.uniforms.light_vol_attn		= light_vol_attn
 	M.spot_light.uniforms.light_vol_attn	= light_vol_attn
-end
-
-local ssao = settings.ssao
-local ssao_params1	= vmath.vector4()
-local ssao_params2	= vmath.vector4()
-local ssao_params3	= vmath.vector4()
-local ssao_blur_params = vmath.vector4()
-function M.ssao.init()
-	ssao_params1.x = ssao.samples
-	ssao_params1.y = ssao.intensity
-	ssao_params1.z = ssao.bias_angle
-	ssao_params1.w = ssao.bias_dist
-	ssao_params2.x = ssao.min_distance
-	ssao_params2.y = ssao.max_distance
-	ssao_params2.z = ssao.attenuation
-	ssao_params2.w = ssao.radius
-	ssao_params3.x = ssao.granularity
-	ssao_params3.y = ssao.hash_factor
-	M.ssao.uniforms.params1 = ssao_params1
-	M.ssao.uniforms.params2 = ssao_params2
-	M.ssao.uniforms.params3 = ssao_params3
-
-	ssao_blur_params.x = ssao.blur_radius
-	ssao_blur_params.y = ssao.blur_depth_threshold
-	ssao_blur_params.z = ssao.blur_normal_threshold
-	M.ssao_blur.uniforms.params = ssao_blur_params
-
-	fog_params.z = 0
-	if ssao.occlude_direct_light then
-		fog_params.z = 1
-	end
-	M.ambient_and_fog.uniforms.fog_params = fog_params
 end
 
 return M

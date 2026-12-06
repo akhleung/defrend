@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
 local post_processors	= require("defrend.render.post_processors")
-local dilate			= require("defrend.render.post_processors.dilate")
+local dilate			= require("defrend.render.screen.dilate")
 
 return function (self)
 	local uniforms_changed = false

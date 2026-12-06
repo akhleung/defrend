@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings")
 local post_processors	= require("defrend.render.post_processors")
-local fxaa	= require("defrend.render.post_processors.fxaa")
+local fxaa	= require("defrend.render.screen.fxaa")
 
 return function (self)
 	local uniforms_changed = false

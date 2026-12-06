@@ -1,5 +1,5 @@
-local settings = require("defrend.render.settings")
-local uniforms = require("defrend.render.uniforms")
+local settings	= require("defrend.render.settings")
+local ssao		= require("defrend.render.screen.ssao")
 
 return function (self)
 	local uniforms_changed = false
@@ -72,12 +72,6 @@ return function (self)
 		uniforms_changed = true
 	end
 
-	local changed, checked = imgui.checkbox("Occlude direct light", settings.ssao.occlude_direct_light)
-	if changed then
-		settings.ssao.occlude_direct_light = checked
-		uniforms_changed = true
-	end
-
 	local changed, checked = imgui.checkbox("Blur", settings.ssao.blur)
 	if changed then
 		settings.ssao.blur = checked
@@ -103,7 +97,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.ssao.init()
+		ssao.init()
         uniforms_changed = false
 	end
 
