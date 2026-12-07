@@ -246,4 +246,33 @@ M.POST_COLOR			= graphics.BUFFER_TYPE_COLOR0_BIT
 M.SHADOW_MAP_DEPTH		= graphics.BUFFER_TYPE_DEPTH_BIT
 M.SHADOW_MAP_LINEAR		= graphics.BUFFER_TYPE_COLOR0_BIT
 
+local color_and_depth = {
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(0),
+	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
+	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
+}
+local color_only = {
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(0),
+}
+local ssao = {
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1, 1, 1, 1),
+	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
+	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
+}
+local shadows = {
+	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
+	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
+}
+local linear_shadows = {
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1, 1, 1, 1),
+	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
+	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
+}
+
+M.clear_color_and_depth	= color_and_depth
+M.clear_color_only		= color_only
+M.clear_ssao			= ssao
+M.clear_shadows			= shadows
+M.clear_linear_shadows	= linear_shadows
+
 return M

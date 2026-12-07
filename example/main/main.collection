@@ -1458,17 +1458,6 @@ collection_instances {
       }
     }
   }
-  instance_properties {
-    id: "post_processing"
-    properties {
-      id: "glow"
-      properties {
-        id: "separation"
-        value: "2.0"
-        type: PROPERTY_TYPE_NUMBER
-      }
-    }
-  }
 }
 scale_along_z: 1
 embedded_instances {

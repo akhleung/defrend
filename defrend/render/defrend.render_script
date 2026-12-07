@@ -2,7 +2,6 @@ local settings			= require("defrend.render.settings")
 local render_state		= require("defrend.render.render_state")
 local visualizations	= require("defrend.render.visualizations")
 local render_targets	= require("defrend.render.resources.render_targets")
-local clear_options		= require("defrend.render.resources.clear_options")
 local predicates		= require("defrend.render.resources.predicates")
 local post_processors	= require("defrend.render.post_processors")
 local ssao				= require("defrend.render.screen.ssao")
@@ -42,7 +41,6 @@ function init(self)
 	settings.resolution_y = render.get_window_height()
 
 	render_targets.init()
-	clear_options.init()
 	predicates.init()
 	post_processors.init()
 
@@ -107,7 +105,7 @@ function update(self)
 
 	render.set_render_target(g_buffer)
 	render.set_stencil_mask(0xff)
-	render.clear(clear_options.color_and_depth)
+	render.clear(render_targets.clear_color_and_depth)
 	render.set_viewport(0, 0, settings.resolution_x, settings.resolution_y)
 	-- setup camera view and projection --
 	render.set_camera(cam, cull)
@@ -130,7 +128,7 @@ function update(self)
 
 	-- copy normals and depth buffer to avoid feedback loop when rendering decals into g-buffer --
 	render.set_render_target(render_targets.get_spare())
-	render.clear(clear_options.color_and_depth)
+	render.clear(render_targets.clear_color_and_depth)
 	render.set_camera()
 	render.set_view(screen_camera.view)
 	render.set_projection(screen_camera.proj)
@@ -185,7 +183,7 @@ function update(self)
 	-- advantage of only rendering the parts of visible lights that intersect receiving geometry.
 	render.set_camera(cam, cull)
 	render.set_render_target(render_targets.get_spare())
-	render.clear(clear_options.color_only) -- clear the color attachment and preserve the depth buffer
+	render.clear(render_targets.clear_color_only) -- clear the color attachment and preserve the depth buffer
 	render.set_depth_func(graphics.COMPARE_FUNC_GEQUAL)
 	render.enable_state(graphics.STATE_BLEND)
 	render.set_blend_func(graphics.BLEND_FACTOR_ONE, graphics.BLEND_FACTOR_ONE)
@@ -221,7 +219,7 @@ function update(self)
 	render.disable_state(graphics.STATE_BLEND)
 
 	render.set_render_target(render_targets.get_post_target())
-	render.clear(clear_options.ssao)
+	render.clear(render_targets.clear_ssao)
 	if settings.ssao.enabled then
 		ssao.update()
 	end
@@ -339,7 +337,7 @@ render_directional_shadows = function ()
 	for light in pairs(DIRECTIONAL_LIGHTS) do
 		light:update(cam_view, cam_view_inv)
 		render.set_render_target(light.render_target)
-		render.clear(clear_options.shadows)
+		render.clear(render_targets.clear_shadows)
 		local partitions = light.partitions
 		local atlas_resolution = light.atlas_resolution
 		local map_resolution = light.map_resolution
@@ -381,7 +379,7 @@ render_point_light_shadows = function ()
 		for face_index = 1, 6 do
 			cubemap_options.face = CUBE_FACES[face_index]
 			render.set_render_target(shadow_map, cubemap_options)
-			render.clear(clear_options.linear_shadows)
+			render.clear(render_targets.clear_linear_shadows)
 			if settings.point_light.shadows_enabled then
 				render.set_view(mtx_views[face_index])
 				render.set_projection(mtx_proj)
@@ -395,7 +393,7 @@ end
 render_spot_light_shadows = function ()
 	for light in pairs(SPOT_LIGHTS) do
 		render.set_render_target(light.render_target)
-		render.clear(clear_options.shadows)
+		render.clear(render_targets.clear_shadows)
 		if settings.spot_light.shadows_enabled then
 			render.set_view(light.mtx_view)
 			render.set_projection(light.mtx_proj)
