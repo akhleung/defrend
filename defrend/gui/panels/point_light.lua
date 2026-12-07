@@ -1,7 +1,7 @@
 ---@diagnostic disable: param-type-mismatch
-local settings	= require("defrend.render.settings")
-local uniforms	= require("defrend.render.uniforms")
-local lights	= require("defrend.render.lights").point_lights
+local settings		= require("defrend.render.settings")
+local lights		= require("defrend.render.lights")
+local point_lights	= lights.point_lights
 
 local current_light_id = "please select a light"
 local current_light = nil
@@ -21,7 +21,7 @@ return function (self)
 	end
 
 	if imgui.begin_combo("Light ID", current_light_id) then
-		for light in pairs(lights) do
+		for light in pairs(point_lights) do
 			local light_id = "" .. light.id
 			if imgui.selectable(light_id, light == current_light) then
 				current_light_id = light_id
@@ -70,7 +70,7 @@ return function (self)
 	end
 
 	if uniforms_changed then
-		uniforms.point_light.init()
+		lights.init()
 		if current_light then
 			current_light:init()
 		end

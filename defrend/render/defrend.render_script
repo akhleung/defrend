@@ -3,7 +3,6 @@ local render_state		= require("defrend.render.render_state")
 local visualizations	= require("defrend.render.visualizations")
 local render_targets	= require("defrend.render.resources.render_targets")
 local clear_options		= require("defrend.render.resources.clear_options")
-local draw_options		= require("defrend.render.resources.draw_options")
 local predicates		= require("defrend.render.resources.predicates")
 local post_processors	= require("defrend.render.post_processors")
 local ssao				= require("defrend.render.screen.ssao")
@@ -19,8 +18,14 @@ local render_point_light_shadows
 local render_spot_light_shadows
 local render_gui
 
-local shadow_options
-local geometry_options
+local shadow_options = {
+	frustum_planes = render.FRUSTUM_PLANES_ALL,
+	sort_order = render.SORT_NONE,
+}
+local geometry_options = {
+	frustum_planes = render.FRUSTUM_PLANES_ALL,
+	sort_order = render.SORT_NONE,
+}
 local directional_light_options = {}
 
 local g_buffer
@@ -39,13 +44,18 @@ function init(self)
 	render_targets.init()
 	clear_options.init()
 	predicates.init()
-	draw_options.init()
 	post_processors.init()
 
 	self.valid = render.get_window_width() > 0 and render.get_window_height() > 0
 
-	geometry_options		= draw_options.geometry_options
-	shadow_options			= draw_options.shadow_options
+	---@class Shadow_Constants
+	---@field radius vector4
+	shadow_options.constants = render.constant_buffer() --[[@as Shadow_Constants]]
+
+	---@class Geometry_Constants
+	---@field frustum_corner vector4
+	---@field frustum_terms vector4
+	geometry_options.constants = render.constant_buffer() --[[@as Geometry_Constants]]
 
 	g_buffer = render_targets.get_g_buffer()
 
@@ -183,10 +193,10 @@ function update(self)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
 	render.enable_texture("orm_sampler", g_buffer, render_targets.G_BUFFER_ORM)
 	if settings.point_light.enabled then
-		render.draw(predicates.point_light, geometry_options)
+		render.draw(predicates.point_light, lights.light_volume_options)
 	end
 	if settings.spot_light.enabled then
-		render.draw(predicates.spot_light, geometry_options)
+		render.draw(predicates.spot_light, lights.light_volume_options)
 	end
 	render.disable_state(graphics.STATE_DEPTH_TEST)
 	render.set_cull_face(graphics.FACE_TYPE_BACK)
@@ -271,9 +281,10 @@ local function update_camera_uniforms()
 	render_state.frustum_corner = frustum_corner
 	render_state.frustum_terms	= frustum_terms
 
-	shadow_options.constants.frustum_corner			= frustum_corner
-	geometry_options.constants.frustum_corner		= frustum_corner
-	geometry_options.constants.frustum_terms		= frustum_terms
+	geometry_options.constants.frustum_corner	= frustum_corner
+	geometry_options.constants.frustum_terms	= frustum_terms
+	lights.light_volume_options.constants.frustum_corner	= frustum_corner
+	lights.light_volume_options.constants.frustum_terms		= frustum_terms
 end
 
 function on_message(self, message_id, message)

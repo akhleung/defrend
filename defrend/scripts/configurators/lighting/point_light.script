@@ -1,5 +1,5 @@
 local settings	= require("defrend.render.settings").point_light
-local uniforms	= require("defrend.render.uniforms").point_light
+local lights	= require("defrend.render.lights")
 local msgs		= require("defrend.messages")
 
 go.property("enabled", true)
@@ -9,7 +9,7 @@ local function do_init(self)
 	settings.enabled		= self.enabled
 	settings.attenuation	= self.attenuation_power
 
-	uniforms.init()
+	lights.init()
 end
 
 function init(self)

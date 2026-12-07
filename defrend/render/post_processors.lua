@@ -37,7 +37,7 @@ local active_list = {} -- contains only the enabled post-processors in their cur
 
 function M.init()
 	for _, pp in ipairs(master_list) do
-		pp.init()
+		-- initialization of each post-processor is triggered by its configurator script component
 		table.insert(ordered_list, pp)
 	end
 	M.regenerate_active_list()
