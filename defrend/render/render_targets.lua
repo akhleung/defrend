@@ -1,4 +1,4 @@
-local predicates = require "defrend.render.resources.predicates"
+local predicates = require "defrend.render.predicates"
 
 local M = {}
 

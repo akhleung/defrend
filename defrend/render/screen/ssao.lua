@@ -1,6 +1,6 @@
-local render_targets	= require("defrend.render.resources.render_targets")
+local render_targets	= require("defrend.render.render_targets")
 local render_state		= require("defrend.render.render_state")
-local predicates		= require("defrend.render.resources.predicates")
+local predicates		= require("defrend.render.predicates")
 local settings			= require("defrend.render.settings").ssao
 
 local M = {}

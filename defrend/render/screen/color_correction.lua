@@ -1,6 +1,6 @@
 local settings			= require("defrend.render.settings").color_correction
-local render_targets	= require("defrend.render.resources.render_targets")
-local predicates		= require("defrend.render.resources.predicates")
+local render_targets	= require("defrend.render.render_targets")
+local predicates		= require("defrend.render.predicates")
 
 local M = {}
 

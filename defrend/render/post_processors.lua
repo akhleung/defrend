@@ -1,5 +1,5 @@
 local settings          = require("defrend.render.settings")
-local render_targets	= require("defrend.render.resources.render_targets")
+local render_targets	= require("defrend.render.render_targets")
 
 local outline			= require("defrend.render.screen.outline")
 local glow				= require("defrend.render.screen.glow")

@@ -1,7 +1,7 @@
 local settings			= require("defrend.render.settings").outline
 local render_state		= require("defrend.render.render_state")
-local render_targets	= require("defrend.render.resources.render_targets")
-local predicates		= require("defrend.render.resources.predicates")
+local render_targets	= require("defrend.render.render_targets")
+local predicates		= require("defrend.render.predicates")
 
 local M = {}
 
