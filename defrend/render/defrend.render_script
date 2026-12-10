@@ -25,6 +25,7 @@ local geometry_options = {
 	frustum_planes = render.FRUSTUM_PLANES_ALL,
 	sort_order = render.SORT_NONE,
 }
+local directional_light_options = {}
 
 local g_buffer
 
@@ -205,9 +206,9 @@ function update(self)
 		for light, _ in pairs(DIRECTIONAL_LIGHTS) do
 			light.uniforms.frustum_corner = frustum_corner
 			light.uniforms.frustum_terms = frustum_terms
-			lights.directional_light_options.constants = light.uniforms
+			directional_light_options.constants = light.uniforms
 			render.enable_texture("shadow_atlas", light.attachment, graphics.BUFFER_TYPE_DEPTH_BIT)
-			render.draw(predicates.screen, lights.directional_light_options)
+			render.draw(predicates.screen, directional_light_options)
 		end
 		render.disable_texture("shadow_atlas")
 	end
