@@ -26,7 +26,6 @@ local geometry_options = {
 	frustum_planes = render.FRUSTUM_PLANES_ALL,
 	sort_order = render.SORT_NONE,
 }
-local directional_light_options = {}
 
 local g_buffer
 

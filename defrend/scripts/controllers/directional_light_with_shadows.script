@@ -1,7 +1,6 @@
 local settings	= require("defrend.render.settings")
 local msgs		= require("defrend.messages")
 local lights	= require("defrend.render.lights")
-local viz		= require("defrend.render.visualizations")
 
 local do_init
 local do_update
