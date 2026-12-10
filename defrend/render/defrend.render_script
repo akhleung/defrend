@@ -12,6 +12,7 @@ local fxaa				= require("defrend.render.screen.fxaa")
 local lights			= require("defrend.render.lights")
 local msgs				= require("defrend.messages")
 
+local update_camera_uniforms
 local render_directional_shadows
 local render_point_light_shadows
 local render_spot_light_shadows
@@ -73,10 +74,6 @@ function init(self)
 	}
 end
 
-local frustum_corner_ndc	= vmath.vector4(1.0)
-local frustum_corner		= vmath.vector4()
-local frustum_terms			= vmath.vector4()
-
 local cull = { use_frustum = true }
 
 function update(self)
@@ -84,6 +81,7 @@ function update(self)
 	if not self.valid then return end
 
 	local cam = settings.scene_camera_url
+	update_camera_uniforms()
 
 	render.set_depth_func(graphics.COMPARE_FUNC_LESS)
 	render.set_depth_mask(true)
@@ -111,6 +109,8 @@ function update(self)
 	render.set_camera(cam, cull)
 
 	-- render geometries into g-buffer --
+	geometry_options.constants.frustum_corner	= render_state.frustum_corner
+	geometry_options.constants.frustum_terms	= render_state.frustum_terms
 	if settings.geometry.models_enabled then
 		render.draw(predicates.model, geometry_options)
 		render.draw(predicates.model_shadowless, geometry_options)
@@ -190,6 +190,8 @@ function update(self)
 	render.enable_texture("depth_buffer", g_buffer, render_targets.G_BUFFER_DEPTH)
 	render.enable_texture("normal_sampler", g_buffer, render_targets.G_BUFFER_NORMAL)
 	render.enable_texture("orm_sampler", g_buffer, render_targets.G_BUFFER_ORM)
+	lights.light_volume_options.constants.frustum_corner	= render_state.frustum_corner
+	lights.light_volume_options.constants.frustum_terms		= render_state.frustum_terms
 	if settings.point_light.enabled then
 		render.draw(predicates.point_light, lights.light_volume_options)
 	end
@@ -204,11 +206,11 @@ function update(self)
 	if settings.directional_light.enabled then
 		render.enable_material("directional_light_with_shadows_material")
 		for light, _ in pairs(DIRECTIONAL_LIGHTS) do
-			light.uniforms.frustum_corner = frustum_corner
-			light.uniforms.frustum_terms = frustum_terms
-			directional_light_options.constants = light.uniforms
+			light.uniforms.frustum_corner = render_state.frustum_corner
+			light.uniforms.frustum_terms = render_state.frustum_terms
+			lights.directional_light_options.constants = light.uniforms
 			render.enable_texture("shadow_atlas", light.attachment, graphics.BUFFER_TYPE_DEPTH_BIT)
-			render.draw(predicates.screen, directional_light_options)
+			render.draw(predicates.screen, lights.directional_light_options)
 		end
 		render.disable_texture("shadow_atlas")
 	end
@@ -263,32 +265,26 @@ function update(self)
 	render_gui()
 end
 
-local function update_camera_uniforms()
+local frustum_corner_ndc	= vmath.vector4(1.0)
+update_camera_uniforms = function()
 	local cam		= settings.scene_camera_url
 	local near		= camera.get_near_z(cam)
 	local proj		= camera.get_projection(cam)
 	local proj_inv	= vmath.inv(proj)
 
-	frustum_corner		= proj_inv * frustum_corner_ndc
-	frustum_corner		= frustum_corner / frustum_corner.w
-	frustum_corner.w	= -near
+	local frustum_corner		= proj_inv * frustum_corner_ndc
+	frustum_corner				= frustum_corner / frustum_corner.w
+	frustum_corner.w			= -near
+	render_state.frustum_corner = frustum_corner
+
+	local frustum_terms	= render_state.frustum_terms
 	frustum_terms.x		= frustum_corner.z * frustum_corner.w * 2
 	frustum_terms.y		= frustum_corner.z + frustum_corner.w
 	frustum_terms.z		= frustum_corner.z - frustum_corner.w
-
-	render_state.frustum_corner = frustum_corner
-	render_state.frustum_terms	= frustum_terms
-
-	geometry_options.constants.frustum_corner	= frustum_corner
-	geometry_options.constants.frustum_terms	= frustum_terms
-	lights.light_volume_options.constants.frustum_corner	= frustum_corner
-	lights.light_volume_options.constants.frustum_terms		= frustum_terms
 end
 
 function on_message(self, message_id, message)
-	if message_id == msgs.SET_VIEW_PROJ then
-		update_camera_uniforms()
-	elseif message_id == msgs.WINDOW_RESIZED then
+	if message_id == msgs.WINDOW_RESIZED then
 		settings.resolution_x = render.get_window_width()
 		settings.resolution_y = render.get_window_height()
 		gui_camera.proj = vmath.matrix4_orthographic(0, settings.resolution_x, 0, settings.resolution_y, -1, 1)
