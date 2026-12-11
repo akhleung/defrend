@@ -31,6 +31,7 @@ go.property("hash_scale", 3)
 go.property("soft_penumbras", true)
 
 local NDC_MIN_Z = 0
+local NDC_CORNERS
 
 ---@param self Directional_Light
 function init(self)
@@ -38,6 +39,16 @@ function init(self)
 	if settings.adapter_info.family == "opengl" or settings.adapter_info.family == "opengles" then
 		NDC_MIN_Z = -1
 	end
+	NDC_CORNERS = {
+		vmath.vector4(-1, -1, NDC_MIN_Z, 1),
+		vmath.vector4(-1, -1, 1, 1),
+		vmath.vector4(-1, 1, NDC_MIN_Z, 1),
+		vmath.vector4(-1, 1, 1, 1),
+		vmath.vector4(1, -1, NDC_MIN_Z, 1),
+		vmath.vector4(1, -1, 1, 1),
+		vmath.vector4(1, 1, NDC_MIN_Z, 1),
+		vmath.vector4(1, 1, 1, 1),
+	}
 
 	self.url = msg.url(".")
 	self.id = self.url.path
@@ -240,19 +251,6 @@ get_minimal_bounding_box_for_camera_frustum = function(self, cam_proj)
 	return bbox
 end
 
--- Given a camera's view and projection matrices, calculate a view matrix for the directional light that points at
--- the center of the camera frustum. Also return the camera frustum's vertices in world space, as well as the center
--- of the camera frustum in world space.
-local NDC_CORNERS = {
-	vmath.vector4(-1, -1, NDC_MIN_Z, 1),
-	vmath.vector4(-1, -1, 1, 1),
-	vmath.vector4(-1, 1, NDC_MIN_Z, 1),
-	vmath.vector4(-1, 1, 1, 1),
-	vmath.vector4(1, -1, NDC_MIN_Z, 1),
-	vmath.vector4(1, -1, 1, 1),
-	vmath.vector4(1, 1, NDC_MIN_Z, 1),
-	vmath.vector4(1, 1, 1, 1),
-}
 -- WARNING: this is essentially a static variable that we reuse in order to avoid reallocating an array of vectors
 -- each time the following function is called. It should be safe, however, since all script code run by this engine
 -- is single-threaded, and we don't keep or use the contents of this array beyond re-invocations of said function.
@@ -266,6 +264,9 @@ local world_corners = {
 	vmath.vector4(),
 	vmath.vector4(),
 }
+-- Given a camera's view and projection matrices, calculate a view matrix for the directional light that points at
+-- the center of the camera frustum. Also return the camera frustum's vertices in world space, as well as the center
+-- of the camera frustum in world space.
 ---@param self Directional_Light
 ---@param cam_view matrix4
 ---@param cam_proj matrix4

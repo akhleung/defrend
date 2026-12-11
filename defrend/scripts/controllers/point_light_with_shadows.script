@@ -35,6 +35,8 @@ function init(self)
 	self.mtx_views = {}
 	self.init = do_init
 
+	self.aabb = {}
+
 	lights.point_lights[self] = true
 	do_init(self)
 end
@@ -86,6 +88,10 @@ function late_update(self, dt)
 
 	self.mtx_proj = self.mtx_proj
 	self.radius = radius
+
+	local pos = go.get_world_position()
+	local scale = go.get_world_scale()
+	self.aabb.min, self.aabb.max = pos - scale, pos + scale
 end
 
 ---@param self Point_Light

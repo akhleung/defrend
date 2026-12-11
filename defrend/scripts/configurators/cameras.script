@@ -1,14 +1,14 @@
-local settings	= require("defrend.render.settings")
-local msgs		= require("defrend.messages")
+local settings		= require("defrend.render.settings")
+local render_state	= require("defrend.render.render_state")
+local msgs			= require("defrend.messages")
 
 go.property("scene_camera_url", msg.url())
--- TODO: consdier adding properties for a screen camera and gui camera (not really required though because they're
--- generally fixed and can be assumed to cover a unit quad and a screen-sized quad, respectively)
 
 local function do_init(self)
 	settings.scene_camera_url = self.scene_camera_url
 	settings.scene_camera_inv = vmath.inv(camera.get_view(settings.scene_camera_url))
 	msg.post(self.scene_camera_url, msgs.ENABLE)
+	render_state.init_camera_frustum()
 end
 
 function init(self)

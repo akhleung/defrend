@@ -77,6 +77,7 @@
 ---@field shadow_params2 vector4
 ---@field mtx_views matrix4[]
 ---@field mtx_proj matrix4
+---@field aabb table<string, vector3 | vector4>
 -- provide this method so that we can have more control over the initialization order and behavior
 ---@field init fun(self: Point_Light)
 
@@ -107,6 +108,7 @@
 ---@field mtx_view matrix4
 ---@field mtx_proj matrix4
 ---@field mtx_light matrix4
+---@field aabb table<string, vector3 | vector4>
 -- provide this method so that we can have more control over the initialization order and behavior
 ---@field init fun(self: Spot_Light)
 
