@@ -56,7 +56,7 @@ function M.init()
 	-- g-buffer
 	g_buffer = render.render_target("g_buffer", {
 		[graphics.BUFFER_TYPE_COLOR0_BIT]	= ldr_params(w, h),   -- albedo + alpha
-		[graphics.BUFFER_TYPE_COLOR1_BIT]	= ldr_params(w, h),   -- normal + specular
+		[graphics.BUFFER_TYPE_COLOR1_BIT]	= ldr_params(w, h),   -- normal
 		[graphics.BUFFER_TYPE_COLOR2_BIT]	= ldr_params(w, h),   -- orm (occlusion, roughness, metalness)
 		[graphics.BUFFER_TYPE_COLOR3_BIT]	= ldr_params(w, h),   -- emissiveness
 		[graphics.BUFFER_TYPE_DEPTH_BIT]	= depth_params(w, h), -- depth

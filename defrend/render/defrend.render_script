@@ -12,6 +12,7 @@ local fxaa				= require("defrend.render.screen.fxaa")
 local lights			= require("defrend.render.lights")
 local msgs				= require("defrend.messages")
 
+local clear_shadow_maps
 local render_directional_shadows
 local render_point_light_shadows
 local render_spot_light_shadows
@@ -270,6 +271,8 @@ function on_message(self, message_id, message)
 		gui_camera.proj = vmath.matrix4_orthographic(0, settings.resolution_x, 0, settings.resolution_y, -1, 1)
 		self.valid = settings.resolution_x > 0 and settings.resolution_y > 0
 		render_targets.set_resolution(settings.resolution_x, settings.resolution_y)
+	elseif message_id == msgs.CLEAR_SHADOW_MAPS then
+		clear_shadow_maps()
 	end
 end
 
@@ -363,12 +366,10 @@ render_point_light_shadows = function ()
 				cubemap_options.face = CUBE_FACES[face_index]
 				render.set_render_target(shadow_map, cubemap_options)
 				render.clear(render_targets.clear_linear_shadows)
-				if settings.point_light.shadows_enabled then
-					render.set_view(mtx_views[face_index])
-					render.set_projection(mtx_proj)
-					shadow_options.frustum = mtx_proj * mtx_views[face_index]
-					draw_cubemaps()
-				end
+				render.set_view(mtx_views[face_index])
+				render.set_projection(mtx_proj)
+				shadow_options.frustum = mtx_proj * mtx_views[face_index]
+				draw_cubemaps()
 			end
 		end
 	end
@@ -379,14 +380,30 @@ render_spot_light_shadows = function ()
 		if overlaps(light.aabb, render_state.frustum_aabb) then
 			render.set_render_target(light.render_target)
 			render.clear(render_targets.clear_shadows)
-			if settings.spot_light.shadows_enabled then
-				render.set_view(light.mtx_view)
-				render.set_projection(light.mtx_proj)
-				render.set_viewport(0, 0, light.shadow_map_resolution, light.shadow_map_resolution)
-				shadow_options.frustum = light.mtx_light
-				draw_shadow_maps()
-			end
+			render.set_view(light.mtx_view)
+			render.set_projection(light.mtx_proj)
+			render.set_viewport(0, 0, light.shadow_map_resolution, light.shadow_map_resolution)
+			shadow_options.frustum = light.mtx_light
+			draw_shadow_maps()
 		end
+	end
+end
+
+clear_shadow_maps = function ()
+	for light in pairs(DIRECTIONAL_LIGHTS) do
+		render.set_render_target(light.render_target)
+		render.clear(render_targets.clear_shadows)
+	end
+	for light in pairs(POINT_LIGHTS) do
+		for face_index = 1, 6 do
+			cubemap_options.face = CUBE_FACES[face_index]
+			render.set_render_target(light.render_target, cubemap_options)
+			render.clear(render_targets.clear_linear_shadows)
+		end
+	end
+	for light in pairs(SPOT_LIGHTS) do
+		render.set_render_target(light.render_target)
+		render.clear(render_targets.clear_shadows)
 	end
 end
 

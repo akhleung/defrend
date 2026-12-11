@@ -13,6 +13,7 @@ local M = {
 	REMOVE_POINT_LIGHT = hash("remove_point_light"),
 	UPDATE_SPOT_LIGHT = hash("update_spot_light"),
 	REMOVE_SPOT_LIGHT = hash("remove_spot_light"),
+	CLEAR_SHADOW_MAPS = hash("clear_shadow_maps"),
 }
 
 return M

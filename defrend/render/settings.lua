@@ -26,7 +26,6 @@ local M = {
 		-- light settings
 		attenuation = 1,
 		-- shadow settings
-		shadows_enabled = true,
 		poisson_samples = 4,
 		poisson_scale = 3,
 		hash_factor = 7879,
@@ -41,7 +40,6 @@ local M = {
 		range_attenuation = 5,
 		spread_attenuation = 1,
 		-- shadow settings
-		shadows_enabled = true,
 		pcf_samples = 8,
 		poisson_samples = 4,
 		poisson_scale = 5,

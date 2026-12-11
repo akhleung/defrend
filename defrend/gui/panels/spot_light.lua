@@ -1,6 +1,7 @@
 local settings		= require("defrend.render.settings")
 local lights		= require("defrend.render.lights")
 local spot_lights	= lights.spot_lights
+local msgs			= require("defrend.messages")
 
 local current_light_id = "please select a light"
 local current_light = nil
@@ -11,6 +12,9 @@ return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.spot_light.enabled)
 	if changed then
 		settings.spot_light.enabled = checked
+		if not checked then
+			msg.post("@render:", msgs.CLEAR_SHADOW_MAPS)
+		end
 	end
 
    	-- ATTENUATION

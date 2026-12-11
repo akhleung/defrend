@@ -1,5 +1,6 @@
 local settings	= require("defrend.render.settings")
 local lights	= require("defrend.render.lights").directional_lights
+local msgs		= require("defrend.messages")
 
 local p_props = { "x", "y", "z", "w" }
 local b_props = { "x", "y", "z", "w" }
@@ -28,7 +29,10 @@ return function (self)
 		-- 	settings.light.saved_color = settings.light.directional_color
 		-- 	settings.light.directional_color = vmath.vector4()
 		-- end
-		uniforms_changed = true
+		-- uniforms_changed = true
+		if not checked then
+			msg.post("@render:", msgs.CLEAR_SHADOW_MAPS)
+		end
 	end
 
 	if imgui.begin_combo("Light ID", current_light_id) then
