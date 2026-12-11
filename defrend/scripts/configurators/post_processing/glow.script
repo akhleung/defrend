@@ -1,6 +1,5 @@
 local settings	= require("defrend.render.settings")
 local glow		= require("defrend.render.screen.glow")
-local msgs		= require("defrend.messages")
 
 go.property("enabled", true)
 go.property("iterations", 3)
@@ -17,12 +16,6 @@ end
 
 function init(self)
 	do_init(self)
-end
-
-function on_message(self, message_id, message, sender)
-	if message_id == msgs.REFRESH then
-		do_init(self)
-	end
 end
 
 function on_reload(self)

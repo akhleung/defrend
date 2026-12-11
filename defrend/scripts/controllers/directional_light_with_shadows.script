@@ -194,8 +194,6 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == msgs.DISABLE and self.enabled then
 		lights.directional_lights[self] = nil
 		self.enabled = false
-	elseif message_id == msgs.REFRESH then
-		do_init(self)
 	end
 end
 
@@ -203,8 +201,9 @@ function on_reload(self)
 	do_init(self)
 end
 
+---@param self Directional_Light
 function final(self)
-	msg.post("@render:", msgs.REMOVE_SPOT_LIGHT, self.message)
+	lights.directional_lights[self] = nil
 end
 
 -- HELPER FUNCTIONS

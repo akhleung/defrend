@@ -1,24 +1,16 @@
 local settings		= require("defrend.render.settings")
 local render_state	= require("defrend.render.render_state")
-local msgs			= require("defrend.messages")
 
 go.property("scene_camera_url", msg.url())
 
 local function do_init(self)
 	settings.scene_camera_url = self.scene_camera_url
 	settings.scene_camera_inv = vmath.inv(camera.get_view(settings.scene_camera_url))
-	msg.post(self.scene_camera_url, msgs.ENABLE)
 	render_state.init_camera_frustum()
 end
 
 function init(self)
 	do_init(self)
-end
-
-function on_message(self, message_id, message, sender)
-	if message_id == msgs.REFRESH then
-		do_init(self)
-	end
 end
 
 function on_reload(self)

@@ -1,7 +1,6 @@
 local settings			= require("defrend.render.settings")
 local lights			= require("defrend.render.lights")
 local apply_lighting	= require("defrend.render.screen.apply_lighting")
-local msgs				= require("defrend.messages")
 
 go.property("ambient_color", vmath.vector4(1))
 go.property("SSAO_occludes_direct_light", false)
@@ -40,12 +39,6 @@ end
 
 function init(self)
 	do_init(self)
-end
-
-function on_message(self, message_id, message, sender)
-	if message_id == msgs.REFRESH then
-		do_init(self)
-	end
 end
 
 function on_reload(self)

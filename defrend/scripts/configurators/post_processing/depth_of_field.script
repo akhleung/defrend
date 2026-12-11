@@ -39,18 +39,6 @@ function init(self)
 	do_init(self)
 end
 
-function on_message(self, message_id, message, sender)
-	if message_id == msgs.REFOCUS then
-		local focal_depth = message.focal_depth
-		if focal_depth then
-			self.focal_depth = focal_depth
-		end
-		settings.dof.focal_depth = self.focal_depth
-	elseif message_id == msgs.REFRESH then
-		do_init(self)
-	end
-end
-
 function on_reload(self)
 	do_init(self)
 end

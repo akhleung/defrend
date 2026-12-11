@@ -70,13 +70,8 @@ local function pick(self, x, y)
 	return false
 end
 
-local message = {}
 local function pick_and_focus(self, x, y)
-	local focal_depth = pick(self, x, y)
-	if focal_depth then
-		message.focal_depth = focal_depth
-		msg.post("/defrend/post_processing#depth_of_field", "refocus", message)
-	end
+	settings.depth_of_field.focal_depth = pick(self, x, y) or settings.depth_of_field.focal_depth
 end
 
 function update(self, dt)

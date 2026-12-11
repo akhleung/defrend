@@ -116,8 +116,6 @@ function on_message(self, message_id, message, sender)
 		self.enabled = true
 	elseif message_id == msgs.DISABLE and self.enabled then
 		self.enabled = false
-	elseif message_id == msgs.REFRESH then
-		do_init(self)
 	end
 end
 
@@ -128,5 +126,5 @@ end
 
 ---@param self Spot_Light
 function final(self)
-	lights.spot_lights[self] = false
+	lights.spot_lights[self] = nil
 end

@@ -1,6 +1,5 @@
 local settings	= require("defrend.render.settings")
 local kuwahara	= require("defrend.render.screen.kuwahara_blur")
-local msgs		= require("defrend.messages")
 
 go.property("enabled", false)
 go.property("samples", 1)
@@ -13,12 +12,6 @@ end
 
 function init(self)
 	do_init(self)
-end
-
-function on_message(self, message_id, message, sender)
-	if message_id == msgs.REFRESH then
-		do_init(self)
-	end
 end
 
 function on_reload(self)
