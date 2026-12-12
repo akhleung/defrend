@@ -61,7 +61,7 @@ function M.init()
 		[graphics.BUFFER_TYPE_COLOR3_BIT]	= ldr_params(w, h),   -- emissiveness
 		[graphics.BUFFER_TYPE_DEPTH_BIT]	= depth_params(w, h), -- depth
 	})
-	-- spare target for misc
+	-- spare target for decals, lighting, and misc
 	spare = render.render_target("spare", {
 		[graphics.BUFFER_TYPE_COLOR0_BIT]	= hdr_params(w, h),
 		[graphics.BUFFER_TYPE_DEPTH_BIT]	= depth_params(w, h)
@@ -255,7 +255,7 @@ local color_only = {
 	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(0),
 }
 local ssao = {
-	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1, 1, 1, 1),
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1),
 	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
 	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
 }
@@ -264,7 +264,7 @@ local shadows = {
 	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
 }
 local linear_shadows = {
-	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1, 1, 1, 1),
+	[graphics.BUFFER_TYPE_COLOR0_BIT]	= vmath.vector4(1),
 	[graphics.BUFFER_TYPE_DEPTH_BIT]	= 1,
 	[graphics.BUFFER_TYPE_STENCIL_BIT]	= 0
 }

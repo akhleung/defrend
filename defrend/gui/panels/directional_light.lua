@@ -23,13 +23,6 @@ return function (self)
 	local changed, checked = imgui.checkbox("Enabled", settings.directional_light.enabled)
 	if changed then
 		settings.directional_light.enabled = checked
-		-- if checked then
-		-- 	settings.light.directional_color = settings.light.saved_color
-		-- else
-		-- 	settings.light.saved_color = settings.light.directional_color
-		-- 	settings.light.directional_color = vmath.vector4()
-		-- end
-		-- uniforms_changed = true
 		if not checked then
 			msg.post("@render:", msgs.CLEAR_SHADOW_MAPS)
 		end
