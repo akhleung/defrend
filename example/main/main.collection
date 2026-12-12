@@ -1424,6 +1424,14 @@ collection_instances {
   instance_properties {
     id: "renderer"
     properties {
+      id: "geometry"
+      properties {
+        id: "skybox_enabled"
+        value: "false"
+        type: PROPERTY_TYPE_BOOLEAN
+      }
+    }
+    properties {
       id: "cameras"
       properties {
         id: "scene_camera_url"
